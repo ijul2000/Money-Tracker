@@ -1108,8 +1108,8 @@
     });
   }
 
-  /* ---------- Rekod terkini (income + expense, maksimum 100) ---------- */
-  var HIST_MAX = 100;
+  /* ---------- Rekod terkini (income + expense, maksimum 50) ---------- */
+  var HIST_MAX = 50;
   var histList = document.getElementById("histList");
 
   function renderHistory() {
