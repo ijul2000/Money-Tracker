@@ -1068,12 +1068,15 @@
     sel.textContent = "";
     sel.appendChild(option("", apList.length ? "Pilih akaun" : "Belum ada akaun - tambah dahulu"));
     apList.forEach(function (a) {
-      var kind = a.kind === "platform" ? "Platform" : "Akaun";
-      sel.appendChild(option(a.id, apCleanName(a.name) + " (" + kind + ")"));
+      sel.appendChild(option(a.id, apCleanName(a.name) + " (" + apKindLabel(a) + ")"));
     });
     if (keep) sel.value = keep;
     field.hidden = false;
   }
+
+  function apKind(a) { return a.kind === "simpanan" ? "simpanan" : "akaun"; }
+  function apKindLabel(a) { return apKind(a) === "simpanan" ? "Simpanan" : "Biasa"; }
+  function apMoney(n) { return (n < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(n)); }
 
   function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
   function apValidLogo(s) { return /^data:image\/(png|jpeg|webp);base64,/.test(String(s || "")); }
@@ -1086,9 +1089,23 @@
     if (!apGrid || !apAddBtn) return;
     apList = list;
     fillAccountSelect();
-    Array.prototype.forEach.call(apGrid.querySelectorAll(".ap-card"), function (n) { n.remove(); });
+    Array.prototype.forEach.call(apGrid.querySelectorAll(".ap-group"), function (n) { n.remove(); });
+    // Dua kumpulan berasingan: akaun biasa dan akaun simpanan, setiap satu dengan jumlahnya
+    var groups = {};
+    ["akaun", "simpanan"].forEach(function (k) {
+      var items = list.filter(function (a) { return apKind(a) === k; });
+      if (!items.length) return;
+      var sum = items.reduce(function (s, a) { return s + apTotal(a.id); }, 0);
+      var group = el("div", "ap-group");
+      var head = el("h3", "ap-group-head", k === "simpanan" ? "Akaun Simpanan" : "Akaun Biasa");
+      head.appendChild(el("span", sum < 0 ? "is-neg" : "", apMoney(sum)));
+      group.appendChild(head);
+      groups[k] = el("div", "ap-group-list");
+      group.appendChild(groups[k]);
+      apGrid.insertBefore(group, apAddBtn);
+    });
     list.forEach(function (a, i) {
-      var kind = a.kind === "platform" ? "platform" : "akaun";
+      var kind = apKind(a);
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
       var card = el("button", "ap-card ap-card--" + kind);
       card.type = "button";
@@ -1113,7 +1130,7 @@
       text.appendChild(el("span", "ap-amt" + (total < 0 ? " is-neg" : ""),
         (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
       card.appendChild(text);
-      apGrid.insertBefore(card, apAddBtn);
+      groups[kind].appendChild(card);
     });
   }
 
@@ -1259,7 +1276,7 @@
     });
 
     document.getElementById("apHistSub").textContent =
-      (acc.kind === "platform" ? "Platform" : "Akaun") + " \u00b7 " +
+      "Akaun " + apKindLabel(acc) + " \u00b7 " +
       (all.length > ACC_HIST_MAX ? ACC_HIST_MAX + " rekod terkini" : all.length + " rekod");
 
     var total = apTotal(acc.id);
@@ -1413,7 +1430,7 @@
       apForm.reset();
       if (acc) {
         apForm.elements.name.value = apCleanName(acc.name);
-        apForm.elements.kind.value = acc.kind === "platform" ? "platform" : "akaun";
+        apForm.elements.kind.value = apKind(acc);
       }
       setPreview(acc && apValidLogo(acc.logo) ? acc.logo : "");
       document.getElementById("apModalTitle").textContent = acc ? "Edit" : "Tambah";
@@ -1473,7 +1490,7 @@
       apOpenMenu = function (acc) {
         mCur = acc;
         document.getElementById("apMenuTitle").textContent = apCleanName(acc.name);
-        document.getElementById("apMenuSub").textContent = acc.kind === "platform" ? "Platform" : "Akaun";
+        document.getElementById("apMenuSub").textContent = "Akaun " + apKindLabel(acc);
         mChoices.hidden = false;
         mConfirm.hidden = true;
         mErr.hidden = true;
@@ -1536,7 +1553,7 @@
         sel.appendChild(option("", sel === selFrom ? "Pilih akaun asal" : "Pilih akaun destinasi"));
         apList.forEach(function (a) {
           var total = apTotal(a.id);
-          var kind = a.kind === "platform" ? "Platform" : "Akaun";
+          var kind = apKindLabel(a);
           sel.appendChild(option(a.id, apCleanName(a.name) + " (" + kind + ") \u2013 " +
             (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
         });
