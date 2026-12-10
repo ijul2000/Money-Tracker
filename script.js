@@ -1193,6 +1193,8 @@
   var apHist = document.getElementById("apHist");
   var apHistCur = null;
 
+  var ACC_HIST_MAX = 50;
+
   function openAccHistory(acc) {
     if (!apHist) { if (apOpenMenu) apOpenMenu(acc); return; }
     apHistCur = acc;
@@ -1212,7 +1214,8 @@
     });
 
     document.getElementById("apHistSub").textContent =
-      (acc.kind === "platform" ? "Platform" : "Akaun") + " \u00b7 " + all.length + " rekod";
+      (acc.kind === "platform" ? "Platform" : "Akaun") + " \u00b7 " +
+      (all.length > ACC_HIST_MAX ? ACC_HIST_MAX + " rekod terkini" : all.length + " rekod");
 
     var total = apTotal(acc.id);
     var totalEl = document.getElementById("apHistTotal");
@@ -1229,7 +1232,7 @@
       box.appendChild(p);
     } else {
       var list = el("div", "records");
-      all.forEach(function (it, i) {
+      all.slice(0, ACC_HIST_MAX).forEach(function (it, i) {
         var r = it.r;
         var item = el("article", "record record--" + it.type);
         item.style.setProperty("--i", Math.min(i, 12));
@@ -1245,6 +1248,10 @@
         list.appendChild(item);
       });
       box.appendChild(list);
+      if (all.length > ACC_HIST_MAX) {
+        box.appendChild(el("p", "records-note",
+          "Menunjukkan " + ACC_HIST_MAX + " rekod terkini daripada " + all.length + "."));
+      }
     }
     apHist.querySelector(".modal-body").scrollTop = 0;
     apOpenDlg(apHist);
