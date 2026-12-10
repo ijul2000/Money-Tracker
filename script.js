@@ -1042,7 +1042,17 @@
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
       var card = el("article", "ap-card ap-card--" + kind);
       card.style.animationDelay = Math.min(i, 12) * 40 + "ms";
-      card.appendChild(el("span", "ap-badge", name.charAt(0).toUpperCase() || "?"));
+      var badge = el("span", "ap-badge", null);
+      if (/^data:image\/(png|jpeg|webp);base64,/.test(String(a.logo || ""))) {
+        var img = document.createElement("img");
+        img.src = a.logo;
+        img.alt = "";
+        badge.className += " has-logo";
+        badge.appendChild(img);
+      } else {
+        badge.textContent = name.charAt(0).toUpperCase() || "?";
+      }
+      card.appendChild(badge);
       var text = el("span", "ap-text");
       text.appendChild(el("span", "ap-name", name));
       text.appendChild(el("span", "ap-tag", kind === "platform" ? "Platform" : "Akaun"));
@@ -1061,9 +1071,69 @@
 
   if (apModal && apForm && apAddBtn) {
     var apSubmit = apForm.querySelector(".btn-submit");
+    var apLogo = document.getElementById("apLogo");
+    var apLogoClear = document.getElementById("apLogoClear");
+    var apPrev = document.getElementById("apPrev");
+    var apLogoData = "";
+
+    function apShowErr(msg) { apErr.textContent = msg; apErr.hidden = false; }
+
+    function setPreview(src) {
+      apLogoData = src || "";
+      apPrev.textContent = "";
+      if (src) {
+        var im = document.createElement("img");
+        im.src = src;
+        im.alt = "";
+        apPrev.appendChild(im);
+      } else {
+        apPrev.textContent = "+";
+      }
+      apLogoClear.hidden = !src;
+    }
+
+    // Kecilkan logo (muat dalam petak, kekalkan nisbah) supaya muat dalam satu sel Google Sheet
+    function shrink(img) {
+      if (!img.width || !img.height) return "";
+      var sizes = [96, 72, 56];
+      for (var i = 0; i < sizes.length; i++) {
+        var s = sizes[i];
+        var cv = document.createElement("canvas");
+        cv.width = cv.height = s;
+        var scale = s / Math.max(img.width, img.height);
+        var w = img.width * scale, h = img.height * scale;
+        cv.getContext("2d").drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
+        var url = cv.toDataURL("image/webp", 0.85);
+        if (!/^data:image\/(png|jpeg|webp);base64,/.test(url)) continue;
+        if (url.length <= 40000) return url;
+      }
+      return "";
+    }
+
+    apLogo.addEventListener("change", function () {
+      var file = apLogo.files && apLogo.files[0];
+      apLogo.value = "";
+      if (!file) return;
+      if (!/^image\//.test(file.type)) { apShowErr("Pilih fail gambar."); return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var out = shrink(img);
+          if (!out) { apShowErr("Gambar ini tidak boleh digunakan, cuba yang lain."); return; }
+          apErr.hidden = true;
+          setPreview(out);
+        };
+        img.onerror = function () { apShowErr("Gambar tidak dapat dibaca."); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    apLogoClear.addEventListener("click", function () { setPreview(""); });
 
     apAddBtn.addEventListener("click", function () {
       apForm.reset();
+      setPreview("");
       apErr.hidden = true;
       if (typeof apModal.showModal === "function") apModal.showModal(); else apModal.setAttribute("open", "");
       document.documentElement.classList.add("modal-open");
@@ -1087,7 +1157,7 @@
       if (!name) return;
       apSubmit.disabled = true;
       apSubmit.textContent = "Menyimpan...";
-      saveToSheet({ type: "account", kind: f.kind.value, name: name }).then(function () {
+      saveToSheet({ type: "account", kind: f.kind.value, name: name, logo: apLogoData }).then(function () {
         apClose();
         showToast("Disimpan");
         loadAccounts();
