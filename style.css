@@ -84,18 +84,26 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 @media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}.stat{padding:.7rem .95rem .75rem}}
 
 /* Akaun & Platform */
-.ap h2{font-size:1.3rem;margin-bottom:.75rem}
-.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.6rem}
-.ap-card,.ap-add{display:flex;align-items:center;gap:.65rem;min-width:0;padding:.7rem .85rem;border-radius:16px;animation:rise .45s var(--ease) both}
+.ap h2{font-size:1.2rem;margin-bottom:.6rem}
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.45rem}
+.ap-card,.ap-add{display:flex;align-items:center;gap:.5rem;min-width:0;padding:.45rem .6rem;border-radius:13px;animation:rise .45s var(--ease) both}
 .ap-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-.ap-badge{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;font-family:var(--head);font-weight:800;font-size:1.05rem}
-.ap-card--platform .ap-badge{background:#ff9f1c}
-.ap-name{font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ap-tag{font-size:.72rem;font-weight:600;color:var(--muted)}
+.ap-badge{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font-family:var(--head);font-weight:800;font-size:.9rem;overflow:hidden}
+.ap-badge.has-logo{background:#fff;border:1px solid var(--line)}
+.ap-badge img{width:100%;height:100%;object-fit:contain;padding:2px}
+.ap-card--platform .ap-badge:not(.has-logo){background:#ff9f1c}
+.ap-name{font-weight:700;font-size:.85rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ap-tag{font-size:.66rem;font-weight:600;color:var(--muted);line-height:1.2}
 .ap-text{min-width:0;display:flex;flex-direction:column}
-.ap-add{justify-content:center;min-height:62px;border:1.5px dashed var(--brand);background:transparent;color:var(--brand);font-weight:700;transition:background .2s,transform .2s var(--ease)}
+.ap-add{justify-content:center;min-height:44px;border:1.5px dashed var(--brand);background:transparent;color:var(--brand);font-weight:700;font-size:.85rem;transition:background .2s,transform .2s var(--ease)}
 .ap-add:hover{background:var(--soft)} .ap-add:active{transform:scale(.97)}
-.ap-plus{font-size:1.4rem;line-height:1}
+.ap-plus{font-size:1.2rem;line-height:1}
+.logo-pick{display:flex;align-items:center;gap:.7rem}
+.logo-prev{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;border-radius:16px;border:1.5px dashed var(--line);background:var(--bg);color:var(--muted);font-size:1.4rem;overflow:hidden}
+.logo-prev img{width:100%;height:100%;object-fit:contain;padding:4px}
+.field .logo-btn{display:inline-block;margin:0;padding:.55rem 1rem;border-radius:999px;background:var(--soft);color:var(--brand);font-weight:700;font-size:.85rem;cursor:pointer}
+.logo-clear{border:0;background:transparent;color:var(--expense);font-weight:600;font-size:.85rem}
+.field input.sr{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .field .seg label{position:relative;margin:0;font-size:inherit}
 .seg input{position:absolute;opacity:0;inset:0}
