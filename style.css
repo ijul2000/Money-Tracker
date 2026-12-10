@@ -2,18 +2,18 @@
    Money Tracker - style.css (reka bentuk baharu)
    ========================================================= */
 :root{
-  --bg:#f2f5f3; --surface:#fff; --ink:#10211c; --muted:#62736d; --line:#e3e9e6; --soft:#eef3f0;
-  --brand:#0b6b57; --brand-2:#14a07c; --amber:#f5b83d;
-  --income:#12926a; --income-bg:rgba(18,146,106,.12);
-  --expense:#e0573f; --expense-bg:rgba(224,87,63,.12);
-  --shadow:0 1px 2px rgba(16,33,28,.05),0 18px 36px -20px rgba(16,33,28,.22);
+  --bg:#f4f6ff; --surface:#fff; --ink:#1a1b3a; --muted:#6b6f95; --line:#e6e8fa; --soft:#eef0ff;
+  --brand:#5b4df0; --brand-2:#14b8e6; --amber:#ffd23f;
+  --income:#0fb67f; --income-bg:rgba(15,182,127,.14);
+  --expense:#ff4d7a; --expense-bg:rgba(255,77,122,.13);
+  --shadow:0 1px 2px rgba(40,40,120,.06),0 18px 36px -20px rgba(60,60,200,.28);
   --r:24px; --ease:cubic-bezier(.22,.8,.26,1);
   --gutter:1.1rem; --content-max:100%;
   --head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#09120f;--surface:#12201b;--ink:#e9f1ee;--muted:#8fa49d;--line:#21332d;--soft:#182a24;
-    --income:#4fd1a1;--income-bg:rgba(79,209,161,.14);--expense:#ff8a72;--expense-bg:rgba(255,138,114,.14);
+  :root{--bg:#0c0d1f;--surface:#161833;--ink:#eef0ff;--muted:#9a9fcf;--line:#272a52;--soft:#1e2147;
+    --income:#3ee0a5;--income-bg:rgba(62,224,165,.15);--expense:#ff7d9f;--expense-bg:rgba(255,125,159,.15);
     --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 36px -20px rgba(0,0,0,.7)}
 }
 *{box-sizing:border-box;margin:0}
@@ -28,17 +28,17 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 /* ---------- Header ---------- */
 .site-header{position:sticky;top:0;z-index:50;color:#fff;
   background:radial-gradient(600px 220px at 100% -40%,rgba(245,184,61,.35),transparent 65%),linear-gradient(135deg,var(--brand),var(--brand-2));
-  border-radius:0 0 22px 22px;box-shadow:0 14px 30px -18px rgba(11,107,87,.7);
+  border-radius:0 0 22px 22px;box-shadow:0 14px 30px -18px rgba(91,77,240,.6);
   padding:calc(.5rem + env(safe-area-inset-top,0px)) calc(var(--gutter) + env(safe-area-inset-right,0px)) .65rem calc(var(--gutter) + env(safe-area-inset-left,0px))}
 .header-inner{max-width:var(--content-max);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
 .brand{display:flex;align-items:center;gap:.55rem;margin-right:auto;color:inherit;text-decoration:none}
 .brand-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transform:rotate(-6deg);transition:transform .35s var(--ease)}
 .brand:hover .brand-logo{transform:rotate(0)}
 .brand-logo svg{width:23px;height:23px}
-.wl-card{fill:var(--amber)} .wl-body{fill:var(--brand)} .wl-flap{fill:#0f8a6e;stroke:#fff;stroke-width:1.6} .wl-dot{fill:#fff}
+.wl-card{fill:var(--amber)} .wl-body{fill:var(--brand)} .wl-flap{fill:var(--brand-2);stroke:#fff;stroke-width:1.6} .wl-dot{fill:#fff}
 .brand-name{font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5vw,1.45rem);line-height:1;letter-spacing:-.03em}
 .brand-name em{font-style:normal;color:var(--amber)}
-.btn-add{display:inline-flex;align-items:center;gap:.4rem;height:38px;padding:0 1rem 0 .8rem;border:0;border-radius:999px;background:var(--amber);color:#2a1d00;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .2s var(--ease),box-shadow .2s}
+.btn-add{display:inline-flex;align-items:center;gap:.4rem;height:38px;padding:0 1rem 0 .8rem;border:0;border-radius:999px;background:var(--amber);color:#3a2a00;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .2s var(--ease),box-shadow .2s}
 .btn-add:hover{transform:translateY(-2px)} .btn-add:active{transform:scale(.95)}
 .nav{order:3;flex-basis:100%;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(0,0,0,.18)}
 .nav button{flex:1;min-height:34px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.8);font-weight:600;font-size:.88rem;transition:background .25s,color .25s}
@@ -126,7 +126,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 
 /* ---------- Modal ---------- */
 .modal{border:0;padding:0;background:transparent;color:var(--ink);width:100%;max-width:100%;max-height:100%;margin:auto 0 0}
-.modal::backdrop{background:rgba(6,20,16,.55);backdrop-filter:blur(3px)}
+.modal::backdrop{background:rgba(20,16,60,.55);backdrop-filter:blur(3px)}
 .modal[open]{animation:sheet .35s var(--ease) both}
 .modal-body{background:var(--surface);border-radius:28px 28px 0 0;padding:1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom,0px));max-height:88dvh;overflow:auto}
 .modal-head{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1.1rem}
@@ -153,14 +153,14 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .field label{display:block;margin-bottom:.35rem;font-size:.85rem;font-weight:600}
 .optional{font-weight:400;color:var(--muted)}
 .field input,.field textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(20,160,124,.18)}
+.field input:focus,.field textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,77,240,.2)}
 .field textarea{resize:vertical;min-height:5rem}
 .input-money{position:relative}
 .input-prefix{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
 .input-money input{padding-left:3.1rem;font-family:var(--head);font-weight:700;font-size:1.4rem}
 .btn-submit{min-height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:1rem;box-shadow:0 12px 22px -12px var(--brand);transition:transform .2s var(--ease),opacity .2s}
 .btn-submit:active{transform:scale(.98)} .btn-submit:disabled{opacity:.6}
-#stepForm[data-kind="expense"] .btn-submit{background:linear-gradient(135deg,#c9432d,var(--expense));box-shadow:0 12px 22px -12px var(--expense)}
+#stepForm[data-kind="expense"] .btn-submit{background:linear-gradient(135deg,#ff7a45,var(--expense));box-shadow:0 12px 22px -12px var(--expense)}
 
 /* Toast */
 .toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:100;max-width:calc(100% - 2rem);padding:.75rem 1.2rem;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
