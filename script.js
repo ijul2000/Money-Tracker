@@ -1419,7 +1419,7 @@
       }
       setPreview(acc && apValidLogo(acc.logo) ? acc.logo : "");
       document.getElementById("apModalTitle").textContent = acc ? "Edit" : "Tambah";
-      document.getElementById("apModalSub").textContent = acc ? "Kemas kini maklumat." : "Akaun atau platform baharu.";
+      document.getElementById("apModalSub").textContent = acc ? "Kemas kini maklumat." : "Akaun baharu.";
       apSubmit.textContent = acc ? "Simpan perubahan" : "Simpan";
       apErr.hidden = true;
       apOpenDlg(apModal);
