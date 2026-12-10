@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 </head>
 <body>
 
@@ -21,9 +21,12 @@
       <span class="brand-name">Money <em>Tracker</em></span>
     </a>
 
-    <button class="btn-add btn-add--desktop" type="button" data-action="add" aria-label="Add transaction">
+    <button class="btn-transfer" type="button" data-action="transfer" aria-label="Transfer" title="Transfer">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M16 4l4 4-4 4"/><path d="M20 16H4M8 12l-4 4 4 4"/></svg>
+    </button>
+
+    <button class="btn-add btn-add--desktop" type="button" data-action="add" aria-label="Add transaction" title="Add transaction">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      <span>Add</span>
     </button>
   </div>
 </header>
@@ -336,6 +339,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=36" defer></script>
+<script src="script.js?v=37" defer></script>
 </body>
 </html>
