@@ -265,3 +265,12 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
   main{padding-top:2.25rem}
 }
 @media(min-width:1440px){:root{--content-max:1240px}}
+
+/* ---------- Rekod bagi satu akaun / platform ---------- */
+.acc-total{margin:-.3rem 0 1rem;padding:.7rem 1rem;border-radius:16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:.85rem;color:var(--muted)}
+.acc-total strong{font-family:var(--head);font-size:1.15rem;color:var(--income);font-variant-numeric:tabular-nums}
+.acc-total strong.is-neg{color:var(--expense)}
+.acc-hist .record{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat amt" "date amt" "note note";gap:.1rem .8rem;padding:.8rem 1rem;align-items:start}
+.acc-hist .record-note{margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--line)}
+.acc-hist .record-note.is-empty{display:none}
+.acc-hist .record-amount{align-self:center}
