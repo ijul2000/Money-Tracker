@@ -1029,6 +1029,14 @@
     });
   });
 
+  // Butang Transfer (fungsi transfer belum disambung)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-action="transfer"]'), function (b) {
+    b.addEventListener("click", function () {
+      document.dispatchEvent(new CustomEvent("transfer-open"));
+      showToast("Fungsi transfer akan datang");
+    });
+  });
+
   /* ---------- Akaun & Platform ---------- */
   var apGrid = document.getElementById("apGrid");
   var apAddBtn = document.getElementById("apAdd");
