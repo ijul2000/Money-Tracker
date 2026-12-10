@@ -1067,7 +1067,6 @@
       card.appendChild(badge);
       var text = el("span", "ap-text");
       text.appendChild(el("span", "ap-name", name));
-      text.appendChild(el("span", "ap-tag", kind === "platform" ? "Platform" : "Akaun"));
       card.appendChild(text);
       apGrid.insertBefore(card, apAddBtn);
     });
