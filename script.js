@@ -1033,6 +1033,15 @@
   var apModal = document.getElementById("apModal");
   var apForm = document.getElementById("apForm");
   var apErr = document.getElementById("apErr");
+  var apMenu = document.getElementById("apMenu");
+  var apOpenMenu = null;   // diisi di bawah: buka menu Edit / Padam untuk satu kad
+
+  function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
+  function apValidLogo(s) { return /^data:image\/(png|jpeg|webp);base64,/.test(String(s || "")); }
+  function apOpenDlg(d) {
+    if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+    document.documentElement.classList.add("modal-open");
+  }
 
   function renderAccounts(list) {
     if (!apGrid || !apAddBtn) return;
@@ -1040,7 +1049,10 @@
     list.forEach(function (a, i) {
       var kind = a.kind === "platform" ? "platform" : "akaun";
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
-      var card = el("article", "ap-card ap-card--" + kind);
+      var card = el("button", "ap-card ap-card--" + kind);
+      card.type = "button";
+      card.setAttribute("aria-label", "Pilihan untuk " + name);
+      card.addEventListener("click", function () { if (apOpenMenu) apOpenMenu(a); });
       card.style.animationDelay = Math.min(i, 12) * 40 + "ms";
       var badge = el("span", "ap-badge", null);
       if (/^data:image\/(png|jpeg|webp);base64,/.test(String(a.logo || ""))) {
@@ -1131,20 +1143,31 @@
     });
     apLogoClear.addEventListener("click", function () { setPreview(""); });
 
-    apAddBtn.addEventListener("click", function () {
+    var apEditId = null;
+
+    function openForm(acc) {
+      apEditId = acc ? acc.id : null;
       apForm.reset();
-      setPreview("");
+      if (acc) {
+        apForm.elements.name.value = apCleanName(acc.name);
+        apForm.elements.kind.value = acc.kind === "platform" ? "platform" : "akaun";
+      }
+      setPreview(acc && apValidLogo(acc.logo) ? acc.logo : "");
+      document.getElementById("apModalTitle").textContent = acc ? "Edit" : "Tambah";
+      document.getElementById("apModalSub").textContent = acc ? "Kemas kini maklumat." : "Akaun atau platform baharu.";
+      apSubmit.textContent = acc ? "Simpan perubahan" : "Simpan";
       apErr.hidden = true;
-      if (typeof apModal.showModal === "function") apModal.showModal(); else apModal.setAttribute("open", "");
-      document.documentElement.classList.add("modal-open");
+      apOpenDlg(apModal);
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) apForm.elements.name.focus();
-    });
+    }
+
+    apAddBtn.addEventListener("click", function () { openForm(null); });
 
     function apClose() {
       if (typeof apModal.close === "function") apModal.close(); else apModal.removeAttribute("open");
       document.documentElement.classList.remove("modal-open");
     }
-    apModal.addEventListener("close", function () { document.documentElement.classList.remove("modal-open"); });
+    apModal.addEventListener("close", function () { if (!apMenu || !apMenu.open) document.documentElement.classList.remove("modal-open"); });
     apModal.addEventListener("click", function (e) { if (e.target === apModal) apClose(); });
     Array.prototype.forEach.call(apModal.querySelectorAll("[data-ap-close]"), function (b) {
       b.addEventListener("click", apClose);
@@ -1157,18 +1180,79 @@
       if (!name) return;
       apSubmit.disabled = true;
       apSubmit.textContent = "Menyimpan...";
-      saveToSheet({ type: "account", kind: f.kind.value, name: name, logo: apLogoData }).then(function () {
+      var payload = { type: "account", kind: f.kind.value, name: name, logo: apLogoData };
+      if (apEditId) { payload.action = "update"; payload.id = apEditId; }
+      saveToSheet(payload).then(function () {
         apClose();
-        showToast("Disimpan");
+        showToast(apEditId ? "Dikemas kini" : "Disimpan");
         loadAccounts();
       }).catch(function (err) {
         apErr.textContent = "Gagal simpan: " + (err && err.message ? err.message : "cuba lagi");
         apErr.hidden = false;
       }).then(function () {
         apSubmit.disabled = false;
-        apSubmit.textContent = "Simpan";
+        apSubmit.textContent = apEditId ? "Simpan perubahan" : "Simpan";
       });
     });
+
+    // Tekan kad -> pilihan Edit / Padam
+    if (apMenu) {
+      var mChoices = document.getElementById("apMenuChoices");
+      var mConfirm = document.getElementById("apMenuConfirm");
+      var mErr = document.getElementById("apMenuErr");
+      var mCur = null;
+
+      function closeMenu() {
+        if (typeof apMenu.close === "function") apMenu.close(); else apMenu.removeAttribute("open");
+        document.documentElement.classList.remove("modal-open");
+      }
+
+      apOpenMenu = function (acc) {
+        mCur = acc;
+        document.getElementById("apMenuTitle").textContent = apCleanName(acc.name);
+        document.getElementById("apMenuSub").textContent = acc.kind === "platform" ? "Platform" : "Akaun";
+        mChoices.hidden = false;
+        mConfirm.hidden = true;
+        mErr.hidden = true;
+        apOpenDlg(apMenu);
+      };
+
+      apMenu.addEventListener("close", function () {
+        if (!apModal.open) document.documentElement.classList.remove("modal-open");
+      });
+
+      apMenu.addEventListener("click", function (e) {
+        if (e.target === apMenu || e.target.closest("[data-ap-menu-close]")) { closeMenu(); return; }
+        var b = e.target.closest("[data-ap-act]");
+        if (!b || !mCur) return;
+        var act = b.getAttribute("data-ap-act");
+
+        if (act === "edit") {
+          var acc = mCur;
+          closeMenu();
+          openForm(acc);
+        } else if (act === "delete") {
+          document.getElementById("apMenuText").textContent =
+            "Padam \u201C" + apCleanName(mCur.name) + "\u201D? Tindakan ini tidak boleh dibatalkan.";
+          mChoices.hidden = true;
+          mConfirm.hidden = false;
+        } else if (act === "cancel") {
+          mConfirm.hidden = true;
+          mChoices.hidden = false;
+        } else if (act === "confirm") {
+          b.disabled = true;
+          mErr.hidden = true;
+          saveToSheet({ type: "account", action: "delete", id: mCur.id }).then(function () {
+            closeMenu();
+            showToast("Dipadam");
+            loadAccounts();
+          }).catch(function (err) {
+            mErr.textContent = "Gagal padam: " + (err && err.message ? err.message : "cuba lagi");
+            mErr.hidden = false;
+          }).then(function () { b.disabled = false; });
+        }
+      });
+    }
   }
 
   /* ---------- Mula ---------- */
