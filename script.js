@@ -1031,6 +1031,4 @@
   /* ---------- Mula ---------- */
   document.title = "Money Tracker";
   overview.load();
-  recordPages.income.load();
-  recordPages.expense.load();
 })();
