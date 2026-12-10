@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 
@@ -51,6 +51,16 @@
         <p class="stat-sub" id="statSaveSub"></p>
       </article>
     </div>
+
+  <section class="ap" id="accounts" aria-labelledby="apTitle">
+    <h2 id="apTitle">Akaun &amp; Platform</h2>
+    <div class="ap-grid" id="apGrid">
+      <button class="ap-add" type="button" id="apAdd">
+        <span class="ap-plus" aria-hidden="true">+</span>
+        <span>Tambah</span>
+      </button>
+    </div>
+  </section>
 </main>
 
 <!-- MODAL: pilih jenis transaksi -->
@@ -255,6 +265,33 @@
   </div>
 </dialog>
 
-<script src="script.js?v=31" defer></script>
+<dialog class="modal" id="apModal" aria-labelledby="apModalTitle">
+  <div class="modal-body">
+    <div class="modal-head">
+      <div class="grow">
+        <h2 id="apModalTitle">Tambah</h2>
+        <p>Akaun atau platform baharu.</p>
+      </div>
+      <button class="modal-close" type="button" data-ap-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form class="tx-form" id="apForm">
+      <div class="field">
+        <label>Jenis</label>
+        <div class="seg">
+          <label><input type="radio" name="kind" value="akaun" checked><span>Akaun</span></label>
+          <label><input type="radio" name="kind" value="platform"><span>Platform</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="apName">Nama</label>
+        <input type="text" id="apName" name="name" maxlength="40" placeholder="Contoh: Maybank / Grab" required>
+      </div>
+      <p class="ap-err" id="apErr" hidden></p>
+      <button class="btn-submit" type="submit">Simpan</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="script.js?v=32" defer></script>
 </body>
 </html>
