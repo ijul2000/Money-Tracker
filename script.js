@@ -629,7 +629,7 @@
       drawDonut("expense", sum(exp));
     }
 
-    /* ----- 4 kad ringkasan di atas Overview ----- */
+    /* ----- 2 kad ringkasan di atas Overview ----- */
     function sumCat(list, cat) {
       return sum(list.filter(function (r) { return r.category === cat; }));
     }
@@ -647,8 +647,6 @@
     function renderStats() {
       // Semua kad: jumlah keseluruhan semua rekod (tiada penapis bulan / tahun)
       setStat("statBalance", sum(data.income) - sum(data.expense), "", true);
-      setStat("statSalary", sumCat(data.income, "salary"), "");
-      setStat("statGig", sumCat(data.income, "gig"), "");
       setStat("statSave", sumCat(data.expense, "savings"), "");
     }
 
