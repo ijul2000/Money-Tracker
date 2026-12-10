@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 
@@ -253,6 +253,11 @@
           </div>
         </div>
 
+        <div class="field" id="txAccountField" hidden>
+          <label for="txAccount">Akaun / Platform <span class="optional">(tidak wajib)</span></label>
+          <select id="txAccount" name="account"><option value="">Tiada</option></select>
+        </div>
+
         <div class="field">
           <label for="txNote">Note <span class="optional">(tidak wajib)</span></label>
           <textarea id="txNote" name="note" rows="3" maxlength="200" placeholder="Contoh: Gaji bulan Oktober"></textarea>
@@ -331,6 +336,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=35" defer></script>
+<script src="script.js?v=36" defer></script>
 </body>
 </html>
