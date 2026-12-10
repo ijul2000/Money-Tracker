@@ -1122,6 +1122,35 @@
   /* ---------- Rekod terkini (income + expense, maksimum 50) ---------- */
   var HIST_MAX = 50;
   var histList = document.getElementById("histList");
+  var histMonthSel = document.getElementById("histMonth");
+  var histYearSel = document.getElementById("histYear");
+  var histMonth = "all", histYear = "all";   // lalai: semua (tiada penapis)
+
+  if (histMonthSel) {
+    histMonthSel.appendChild(option("all", "Semua bulan"));
+    MONTH_NAMES.forEach(function (name, i) {
+      histMonthSel.appendChild(option(String(i + 1).padStart(2, "0"), name));
+    });
+    histMonthSel.addEventListener("change", function () { histMonth = histMonthSel.value; renderHistory(); });
+  }
+  if (histYearSel) {
+    histYearSel.addEventListener("change", function () { histYear = histYearSel.value; renderHistory(); });
+  }
+
+  // Pilihan tahun: tahun yang ada dalam data sahaja
+  function buildHistYears(all) {
+    if (!histYearSel) return;
+    var years = {};
+    all.forEach(function (it) {
+      var y = String(it.r.date).slice(0, 4);
+      if (/^\d{4}$/.test(y)) years[y] = true;
+    });
+    if (histYear !== "all" && !years[histYear]) histYear = "all";
+    histYearSel.textContent = "";
+    histYearSel.appendChild(option("all", "Semua tahun"));
+    Object.keys(years).sort().reverse().forEach(function (y) { histYearSel.appendChild(option(y, y)); });
+    histYearSel.value = histYear;
+  }
 
   function renderHistory() {
     if (!histList) return;
@@ -1136,6 +1165,24 @@
       var box = el("div", "panel");
       box.appendChild(el("p", null, "Belum ada rekod. Tekan butang + untuk mula."));
       histList.appendChild(box);
+      return;
+    }
+
+    // Tapis ikut bulan & tahun yang dipilih
+    buildHistYears(all);
+    all = all.filter(function (it) {
+      var d = String(it.r.date);
+      if (histYear !== "all" && d.slice(0, 4) !== histYear) return false;
+      if (histMonth !== "all" && d.slice(5, 7) !== histMonth) return false;
+      return true;
+    });
+
+    if (!all.length) {
+      var box2 = el("div", "panel");
+      var m = histMonth !== "all" ? MONTH_NAMES[Number(histMonth) - 1] : "";
+      var label = m && histYear !== "all" ? m + " " + histYear : (m || (histYear !== "all" ? histYear : ""));
+      box2.appendChild(el("p", null, "Tiada rekod" + (label ? " untuk " + label : "") + "."));
+      histList.appendChild(box2);
       return;
     }
 
