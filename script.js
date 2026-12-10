@@ -1056,21 +1056,22 @@
     return s;
   }
 
-  // Pilihan akaun dalam borang transaksi.
-  // Income: hanya jenis "Akaun". Expense: semua akaun & platform.
-  // Medan disembunyikan jika tiada pilihan yang sesuai.
+  // Pilihan akaun dalam borang transaksi (income & expense):
+  // semua akaun / platform yang ditambah di "Akaun & Platform" akan keluar di sini.
   function fillAccountSelect() {
     var sel = document.getElementById("txAccount");
     var field = document.getElementById("txAccountField");
     if (!sel || !field) return;
-    var isIncome = (currentType === "income");
-    var items = apList.filter(function (a) { return !isIncome || a.kind === "akaun"; });
-    var label = field.querySelector("label");
-    if (label && label.firstChild) label.firstChild.nodeValue = isIncome ? "Akaun " : "Akaun / Platform ";
+    var keep = sel.value;
     sel.textContent = "";
-    sel.appendChild(option("", "Tiada"));
-    items.forEach(function (a) { sel.appendChild(option(a.id, apCleanName(a.name))); });
-    field.hidden = !items.length;
+    sel.appendChild(option("", apList.length ? "Tiada" : "Belum ada akaun"));
+    apList.forEach(function (a) {
+      var kind = a.kind === "platform" ? "Platform" : "Akaun";
+      sel.appendChild(option(a.id, apCleanName(a.name) + " (" + kind + ")"));
+    });
+    sel.disabled = !apList.length;
+    if (keep) sel.value = keep;
+    field.hidden = false;
   }
 
   function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
