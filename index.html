@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 
@@ -37,6 +37,29 @@
 <main>
   <!-- DASHBOARD -->
   <section id="dashboard">
+    <div class="stat-grid" id="statGrid">
+      <article class="stat stat--balance">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Baki Keseluruhan</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statBalance">&mdash;</span></p>
+        <p class="stat-sub" id="statBalanceSub"></p>
+      </article>
+      <article class="stat stat--salary">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="stat-label">Gaji</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statSalary">&mdash;</span></p>
+        <p class="stat-sub" id="statSalarySub"></p>
+      </article>
+      <article class="stat stat--gig">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l3-7h5l4 7M9 10 8 7H6"/></svg></span><span class="stat-label">Kerja Gig / Rider</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statGig">&mdash;</span></p>
+        <p class="stat-sub" id="statGigSub"></p>
+      </article>
+      <article class="stat stat--save">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span><span class="stat-label">Simpanan</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statSave">&mdash;</span></p>
+        <p class="stat-sub" id="statSaveSub"></p>
+      </article>
+    </div>
+
     <div class="section-head section-head--bar">
       <div class="section-head-text">
         <h2>Overview</h2>
@@ -235,6 +258,13 @@
             <span class="choice-desc">Pendapatan tambahan</span>
           </span>
         </button>
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="gig">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l3-7h5l4 7M9 10 8 7H6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Gig / Rider</span>
+            <span class="choice-desc">Kerja gig, rider delivery</span>
+          </span>
+        </button>
         <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="balance">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
           <span class="choice-text">
@@ -313,6 +343,13 @@
             <span class="choice-desc">Pengangkutan</span>
           </span>
         </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="savings" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Savings</span>
+            <span class="choice-desc">Simpanan</span>
+          </span>
+        </button>
         <button class="choice choice--expense choice--row" type="button" data-category="medical" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
           <span class="choice-text">
@@ -361,6 +398,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=27" defer></script>
+<script src="script.js?v=28" defer></script>
 </body>
 </html>
