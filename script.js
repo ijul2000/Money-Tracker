@@ -838,6 +838,7 @@
       "groceries":     { title: "Groceries",     hint: "Isi maklumat barang dapur.",        placeholder: "Contoh: Barang dapur mingguan" },
       "transport":     { title: "Transport",     hint: "Isi maklumat pengangkutan.",        placeholder: "Contoh: Minyak kereta" },
       "medical":       { title: "Medical",       hint: "Isi maklumat perubatan.",           placeholder: "Contoh: Ubat di farmasi" },
+      "other":         { title: "Other",         hint: "Isi maklumat perbelanjaan lain-lain.", placeholder: "Contoh: Hadiah untuk kawan" },
       "savings":       { title: "Savings",       hint: "Isi maklumat simpanan.",            placeholder: "Contoh: Masuk akaun ASB" }
     }
   };
