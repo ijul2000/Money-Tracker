@@ -644,12 +644,11 @@
       if (s) s.textContent = sub;
     }
 
-    function renderStats(inc) {
-      var period = periodLabel() || "Semua tempoh";
-      // Baki & simpanan: keseluruhan (tidak ikut penapis); gaji & gig: ikut penapis Overview
+    function renderStats() {
+      // Semua kad: jumlah keseluruhan semua rekod (tiada penapis bulan / tahun)
       setStat("statBalance", sum(data.income) - sum(data.expense), "Income \u2212 Expense", true);
-      setStat("statSalary", sumCat(inc, "salary"), period);
-      setStat("statGig", sumCat(inc, "gig"), period);
+      setStat("statSalary", sumCat(data.income, "salary"), "Jumlah keseluruhan");
+      setStat("statGig", sumCat(data.income, "gig"), "Jumlah keseluruhan");
       setStat("statSave", sumCat(data.expense, "savings"), "Jumlah keseluruhan");
     }
 
@@ -662,7 +661,7 @@
 
       renderCashFlow(inc, exp, totalInc, totalExp);
       renderDonuts(inc, exp);
-      renderStats(inc);
+      renderStats();
 
       if (!inc.length && !exp.length) {
         var label = periodLabel();
