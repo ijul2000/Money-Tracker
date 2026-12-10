@@ -980,7 +980,8 @@
           category: currentCategory,
           date: f.date.value,
           amount: Math.round(amount * 100) / 100,
-          note: f.note.value.trim()
+          note: f.note.value.trim(),
+          account: f.account ? f.account.value : ""
         };
 
         if (!SHEET_URL) {
@@ -996,6 +997,7 @@
           document.dispatchEvent(new CustomEvent("transaction-save", { detail: detail }));
           if (recordPages[detail.type]) recordPages[detail.type].load();
           overview.load();
+          loadAccounts();
         }).catch(function (err) {
           setBusy(false);
           showToast("Gagal simpan: " + (err && err.message ? err.message : "cuba lagi"), true);
@@ -1034,7 +1036,27 @@
   var apForm = document.getElementById("apForm");
   var apErr = document.getElementById("apErr");
   var apMenu = document.getElementById("apMenu");
+  var apList = [], apIncome = [], apExpense = [];
   var apOpenMenu = null;   // diisi di bawah: buka menu Edit / Padam untuk satu kad
+
+  // Jumlah satu akaun/platform = income - expense yang dikaitkan dengannya
+  function apTotal(id) {
+    var s = 0;
+    apIncome.forEach(function (r) { if (r.account === id) s += Number(r.amount || 0); });
+    apExpense.forEach(function (r) { if (r.account === id) s -= Number(r.amount || 0); });
+    return s;
+  }
+
+  // Pilihan akaun dalam borang transaksi (disembunyikan jika belum ada akaun)
+  function fillAccountSelect() {
+    var sel = document.getElementById("txAccount");
+    var field = document.getElementById("txAccountField");
+    if (!sel || !field) return;
+    sel.textContent = "";
+    sel.appendChild(option("", "Tiada"));
+    apList.forEach(function (a) { sel.appendChild(option(a.id, apCleanName(a.name))); });
+    field.hidden = !apList.length;
+  }
 
   function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
   function apValidLogo(s) { return /^data:image\/(png|jpeg|webp);base64,/.test(String(s || "")); }
@@ -1045,6 +1067,8 @@
 
   function renderAccounts(list) {
     if (!apGrid || !apAddBtn) return;
+    apList = list;
+    fillAccountSelect();
     Array.prototype.forEach.call(apGrid.querySelectorAll(".ap-card"), function (n) { n.remove(); });
     list.forEach(function (a, i) {
       var kind = a.kind === "platform" ? "platform" : "akaun";
@@ -1067,6 +1091,10 @@
       card.appendChild(badge);
       var text = el("span", "ap-text");
       text.appendChild(el("span", "ap-name", name));
+      text.appendChild(el("span", "ap-sep", "\u2013"));
+      var total = apTotal(a.id);
+      text.appendChild(el("span", "ap-amt" + (total < 0 ? " is-neg" : ""),
+        (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
       card.appendChild(text);
       apGrid.insertBefore(card, apAddBtn);
     });
@@ -1076,7 +1104,12 @@
     if (!SHEET_URL || !apGrid) return;
     fetch(SHEET_URL + (SHEET_URL.indexOf("?") === -1 ? "?" : "&") + "action=list&t=" + Date.now())
       .then(function (res) { return res.json(); })
-      .then(function (out) { if (out && out.ok) renderAccounts(out.accounts || []); })
+      .then(function (out) {
+        if (!out || !out.ok) return;
+        apIncome = out.income || [];
+        apExpense = out.expense || [];
+        renderAccounts(out.accounts || []);
+      })
       .catch(function () { /* senyap: kad Tambah kekal */ });
   }
 
