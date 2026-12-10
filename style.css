@@ -318,4 +318,5 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .hist .section-head{margin-bottom:.6rem;gap:.5rem .75rem}
 .hist .section-head h2{margin-bottom:0}
 .hist .filters{flex-wrap:wrap}
-.hist .select-wrap select{font-size:16px;min-height:40px;max-width:100%}
+.hist .filters{gap:.4rem}
+.hist .select-wrap select{font-size:16px;font-weight:600;line-height:1.2;min-height:0;height:32px;padding:0 1.7rem 0 .7rem;background-position:right .6rem center;background-size:8px;max-width:100%}
