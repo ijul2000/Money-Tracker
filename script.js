@@ -1168,8 +1168,45 @@
     histYearSel.value = histYear;
   }
 
+  /* ---------- Perbelanjaan ikut kategori (bar peratus), ikut penapis bulan & tahun ---------- */
+  function renderSpending() {
+    var section = document.getElementById("spending");
+    if (!section) return;
+    var totals = {}, total = 0;
+    apExpense.forEach(function (r) {
+      var d = String(r.date);
+      if (histYear !== "all" && d.slice(0, 4) !== histYear) return;
+      if (histMonth !== "all" && d.slice(5, 7) !== histMonth) return;
+      var n = Number(r.amount || 0);
+      totals[r.category] = (totals[r.category] || 0) + n;
+      total += n;
+    });
+    section.hidden = !apExpense.length;
+    var m = histMonth !== "all" ? MONTH_NAMES[Number(histMonth) - 1] : "";
+    var y = histYear !== "all" ? histYear : "";
+    document.getElementById("spendPeriod").textContent = (m + " " + y).trim() || "Semua rekod";
+    document.getElementById("spendTotal").textContent = fmtMoney(total);
+    var list = document.getElementById("spendList");
+    list.textContent = "";
+    Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; }).forEach(function (cat) {
+      var pct = total > 0 ? totals[cat] / total * 100 : 0;
+      var item = el("li", "bd-item");
+      item.appendChild(el("span", "bd-name", catLabel("expense", cat)));
+      item.appendChild(el("span", "bd-amt", fmtMoney(totals[cat])));
+      item.appendChild(el("span", "bd-pct", (pct < 1 ? "<1" : Math.round(pct)) + "%"));
+      var bar = el("span", "bd-bar");
+      var fill = el("i");
+      fill.style.width = pct + "%";
+      bar.appendChild(fill);
+      item.appendChild(bar);
+      list.appendChild(item);
+    });
+    if (!list.children.length) list.appendChild(el("li", "bd-item", "Tiada perbelanjaan."));
+  }
+
   function renderHistory() {
     if (!histList) return;
+    renderSpending();
     histList.textContent = "";
 
     var all = [];
