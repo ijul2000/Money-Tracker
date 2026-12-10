@@ -85,7 +85,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 
 /* Akaun & Platform */
 .ap h2{font-size:1.2rem;margin-bottom:.6rem}
-.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.8rem,1fr));gap:.4rem}
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.4rem}
 .ap-card,.ap-add{display:flex;align-items:center;gap:.45rem;min-width:0;padding:.3rem .5rem;border-radius:11px;animation:rise .45s var(--ease) both}
 .ap-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
 .ap-card{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .2s var(--ease),border-color .2s}
@@ -100,7 +100,11 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .ap-card--platform .ap-badge:not(.has-logo){background:#ff9f1c}
 .ap-name{font-weight:700;font-size:.8rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ap-tag{font-size:.66rem;font-weight:600;color:var(--muted);line-height:1.2}
-.ap-text{min-width:0;display:flex;flex-direction:column}
+.ap-text{min-width:0;display:flex;align-items:baseline;gap:.35rem;flex:1}
+.ap-name{flex:0 1 auto}
+.ap-sep{color:var(--muted);flex-shrink:0}
+.ap-amt{margin-left:auto;flex-shrink:0;font-family:var(--head);font-weight:700;font-size:.8rem;color:var(--income);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap-amt.is-neg{color:var(--expense)}
 .ap-add{justify-content:center;min-height:36px;border:1.5px dashed var(--brand);background:transparent;color:var(--brand);font-weight:700;font-size:.8rem;transition:background .2s,transform .2s var(--ease)}
 .ap-add:hover{background:var(--soft)} .ap-add:active{transform:scale(.97)}
 .ap-plus{font-size:1.1rem;line-height:1}
@@ -206,6 +210,8 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .optional{font-weight:400;color:var(--muted)}
 .field input,.field textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
 .field input:focus,.field textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,77,240,.2)}
+.field select{width:100%;appearance:none;-webkit-appearance:none;padding:.8rem 2.4rem .8rem 1rem;border:1.5px solid var(--line);border-radius:16px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2362736d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center/10px}
+.field select:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,77,240,.2)}
 .field textarea{resize:vertical;min-height:5rem}
 .input-money{position:relative}
 .input-prefix{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
