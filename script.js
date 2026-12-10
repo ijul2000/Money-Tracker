@@ -702,6 +702,30 @@
       drawDonut("expense", sum(exp));
     }
 
+    /* ----- 4 kad ringkasan di atas Overview ----- */
+    function sumCat(list, cat) {
+      return sum(list.filter(function (r) { return r.category === cat; }));
+    }
+
+    function setStat(id, value, sub, signed) {
+      var v = document.getElementById(id);
+      var s = document.getElementById(id + "Sub");
+      if (v) {
+        v.textContent = (signed && value < 0 ? "\u2212" : "") + fmtNum(Math.abs(value));
+        v.classList.toggle("is-neg", !!signed && value < 0);
+      }
+      if (s) s.textContent = sub;
+    }
+
+    function renderStats(inc) {
+      var period = periodLabel() || "Semua tempoh";
+      // Baki & simpanan: keseluruhan (tidak ikut penapis); gaji & gig: ikut penapis Overview
+      setStat("statBalance", sum(data.income) - sum(data.expense), "Income \u2212 Expense", true);
+      setStat("statSalary", sumCat(inc, "salary"), period);
+      setStat("statGig", sumCat(inc, "gig"), period);
+      setStat("statSave", sumCat(data.expense, "savings"), "Jumlah keseluruhan");
+    }
+
     function render() {
       buildYears();
       var inc = data.income.filter(inPeriod);
@@ -711,6 +735,7 @@
 
       renderCashFlow(inc, exp, totalInc, totalExp);
       renderDonuts(inc, exp);
+      renderStats(inc);
 
       if (!inc.length && !exp.length) {
         var label = periodLabel();
@@ -907,7 +932,8 @@
       "salary":       { title: "Salary",       hint: "Isi maklumat gaji.",                placeholder: "Contoh: Gaji bulan Oktober" },
       "overtime":     { title: "Overtime",     hint: "Isi maklumat kerja lebih masa.",    placeholder: "Contoh: OT hujung minggu" },
       "extra-income": { title: "Extra Income", hint: "Isi maklumat pendapatan tambahan.", placeholder: "Contoh: Jual barang terpakai" },
-      "balance":      { title: "Balance",      hint: "Isi maklumat baki sedia ada.",      placeholder: "Contoh: Baki bawa dari bulan lepas" }
+      "balance":      { title: "Balance",      hint: "Isi maklumat baki sedia ada.",      placeholder: "Contoh: Baki bawa dari bulan lepas" },
+      "gig":          { title: "Gig / Rider",  hint: "Isi maklumat kerja gig / rider delivery.", placeholder: "Contoh: Pendapatan Grab minggu ini" }
     },
     expense: {
       "food-drink":    { title: "Food & Drink",  hint: "Isi maklumat makan & minum.",       placeholder: "Contoh: Makan tengah hari" },
@@ -918,7 +944,8 @@
       "loan":          { title: "Loan",          hint: "Isi maklumat bayaran pinjaman.",    placeholder: "Contoh: Ansuran kereta" },
       "groceries":     { title: "Groceries",     hint: "Isi maklumat barang dapur.",        placeholder: "Contoh: Barang dapur mingguan" },
       "transport":     { title: "Transport",     hint: "Isi maklumat pengangkutan.",        placeholder: "Contoh: Minyak kereta" },
-      "medical":       { title: "Medical",       hint: "Isi maklumat perubatan.",           placeholder: "Contoh: Ubat di farmasi" }
+      "medical":       { title: "Medical",       hint: "Isi maklumat perubatan.",           placeholder: "Contoh: Ubat di farmasi" },
+      "savings":       { title: "Savings",       hint: "Isi maklumat simpanan.",            placeholder: "Contoh: Masuk akaun ASB" }
     }
   };
 
