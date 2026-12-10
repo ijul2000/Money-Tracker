@@ -83,6 +83,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .stat-val{margin-top:.3rem;font-family:var(--head);font-weight:800;font-size:clamp(1.05rem,4.6vw,1.3rem);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stat-val small{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0}
 .stat-val .is-neg{color:var(--expense)}
+.stat-sub:empty{display:none}
 .stat-sub{margin-top:.1rem;font-size:.68rem;line-height:1.2;color:var(--muted)}
 .stat--balance{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff}
 .stat--balance::after{background:#fff;opacity:.16}
