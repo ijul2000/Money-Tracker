@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 
@@ -286,12 +286,21 @@
         <label for="apName">Nama</label>
         <input type="text" id="apName" name="name" maxlength="40" placeholder="Contoh: Maybank / Grab" required>
       </div>
+      <div class="field">
+        <label>Logo <span class="optional">(tidak wajib)</span></label>
+        <div class="logo-pick">
+          <span class="logo-prev" id="apPrev" aria-hidden="true">+</span>
+          <label class="logo-btn" for="apLogo">Pilih gambar</label>
+          <input class="sr" type="file" id="apLogo" accept="image/*">
+          <button class="logo-clear" type="button" id="apLogoClear" hidden>Buang</button>
+        </div>
+      </div>
       <p class="ap-err" id="apErr" hidden></p>
       <button class="btn-submit" type="submit">Simpan</button>
     </form>
   </div>
 </dialog>
 
-<script src="script.js?v=32" defer></script>
+<script src="script.js?v=33" defer></script>
 </body>
 </html>
