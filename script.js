@@ -1108,6 +1108,68 @@
     });
   }
 
+  /* ---------- Rekod terkini (income + expense, maksimum 100) ---------- */
+  var HIST_MAX = 100;
+  var histList = document.getElementById("histList");
+
+  function renderHistory() {
+    if (!histList) return;
+    histList.textContent = "";
+
+    var all = [];
+    apIncome.forEach(function (r) { all.push({ type: "income", r: r }); });
+    apExpense.forEach(function (r) { all.push({ type: "expense", r: r }); });
+
+    if (!all.length) {
+      var box = el("div", "panel");
+      box.appendChild(el("p", null, "Belum ada rekod. Tekan butang + untuk mula."));
+      histList.appendChild(box);
+      return;
+    }
+
+    // Terkini dahulu: ikut tarikh transaksi, kemudian masa rekod dibuat
+    all.sort(function (a, b) {
+      var da = String(a.r.date), db = String(b.r.date);
+      if (da !== db) return da < db ? 1 : -1;
+      var ta = String(a.r.timestamp), tb = String(b.r.timestamp);
+      return ta === tb ? 0 : (ta < tb ? 1 : -1);
+    });
+
+    var accName = {};
+    apList.forEach(function (a) { accName[a.id] = apCleanName(a.name); });
+
+    var head = el("div", "records-head");
+    head.setAttribute("aria-hidden", "true");
+    ["Tarikh", "Kategori", "Note", "Amount"].forEach(function (t) {
+      head.appendChild(el("span", null, t));
+    });
+    histList.appendChild(head);
+
+    var list = el("div", "records");
+    all.slice(0, HIST_MAX).forEach(function (it, i) {
+      var r = it.r;
+      var item = el("article", "record record--" + it.type);
+      item.style.setProperty("--i", Math.min(i, 12));
+
+      var dateTxt = fmtDate(r.date) + (r.account && accName[r.account] ? " \u00b7 " + accName[r.account] : "");
+      item.appendChild(el("span", "record-date", dateTxt));
+      item.appendChild(el("span", "record-cat", catLabel(it.type, r.category)));
+
+      var note = String(r.note == null ? "" : r.note).replace(/^'(?=[=+\-@])/, "");
+      item.appendChild(el("span", note ? "record-note" : "record-note is-empty", note || "\u2014"));
+
+      item.appendChild(el("span", "record-amount",
+        (it.type === "income" ? "+ " : "\u2212 ") + fmtMoney(r.amount)));
+      list.appendChild(item);
+    });
+    histList.appendChild(list);
+
+    if (all.length > HIST_MAX) {
+      histList.appendChild(el("p", "records-note",
+        "Menunjukkan " + HIST_MAX + " rekod terkini daripada " + all.length + "."));
+    }
+  }
+
   function loadAccounts() {
     if (!SHEET_URL || !apGrid) return;
     fetch(SHEET_URL + (SHEET_URL.indexOf("?") === -1 ? "?" : "&") + "action=list&t=" + Date.now())
@@ -1117,8 +1179,17 @@
         apIncome = out.income || [];
         apExpense = out.expense || [];
         renderAccounts(out.accounts || []);
+        renderHistory();
       })
-      .catch(function () { /* senyap: kad Tambah kekal */ });
+      .catch(function () {
+        // kad Tambah kekal; rekod terkini tunjuk mesej jika belum pernah dimuatkan
+        if (histList && !histList.querySelector(".records")) {
+          histList.textContent = "";
+          var box = el("div", "panel");
+          box.appendChild(el("p", null, "Gagal memuatkan rekod."));
+          histList.appendChild(box);
+        }
+      });
   }
 
   if (apModal && apForm && apAddBtn) {
