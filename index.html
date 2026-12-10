@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=61">
+<link rel="stylesheet" href="style.css?v=62">
 </head>
 <body>
 
@@ -57,6 +57,14 @@
         <span class="ap-plus" aria-hidden="true">+</span>
         <span>Tambah</span>
       </button>
+    </div>
+  </section>
+
+  <section class="spend" id="spending" aria-labelledby="spendTitle" hidden>
+    <h2 id="spendTitle">Perbelanjaan</h2>
+    <div class="card card--expense">
+      <p class="spend-head"><span id="spendPeriod"></span><strong id="spendTotal"></strong></p>
+      <ul class="breakdown" id="spendList"></ul>
     </div>
   </section>
 
@@ -392,6 +400,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=54" defer></script>
+<script src="script.js?v=55" defer></script>
 </body>
 </html>
