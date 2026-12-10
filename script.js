@@ -1027,7 +1027,82 @@
     });
   });
 
+  /* ---------- Akaun & Platform ---------- */
+  var apGrid = document.getElementById("apGrid");
+  var apAddBtn = document.getElementById("apAdd");
+  var apModal = document.getElementById("apModal");
+  var apForm = document.getElementById("apForm");
+  var apErr = document.getElementById("apErr");
+
+  function renderAccounts(list) {
+    if (!apGrid || !apAddBtn) return;
+    Array.prototype.forEach.call(apGrid.querySelectorAll(".ap-card"), function (n) { n.remove(); });
+    list.forEach(function (a, i) {
+      var kind = a.kind === "platform" ? "platform" : "akaun";
+      var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
+      var card = el("article", "ap-card ap-card--" + kind);
+      card.style.animationDelay = Math.min(i, 12) * 40 + "ms";
+      card.appendChild(el("span", "ap-badge", name.charAt(0).toUpperCase() || "?"));
+      var text = el("span", "ap-text");
+      text.appendChild(el("span", "ap-name", name));
+      text.appendChild(el("span", "ap-tag", kind === "platform" ? "Platform" : "Akaun"));
+      card.appendChild(text);
+      apGrid.insertBefore(card, apAddBtn);
+    });
+  }
+
+  function loadAccounts() {
+    if (!SHEET_URL || !apGrid) return;
+    fetch(SHEET_URL + (SHEET_URL.indexOf("?") === -1 ? "?" : "&") + "action=list&t=" + Date.now())
+      .then(function (res) { return res.json(); })
+      .then(function (out) { if (out && out.ok) renderAccounts(out.accounts || []); })
+      .catch(function () { /* senyap: kad Tambah kekal */ });
+  }
+
+  if (apModal && apForm && apAddBtn) {
+    var apSubmit = apForm.querySelector(".btn-submit");
+
+    apAddBtn.addEventListener("click", function () {
+      apForm.reset();
+      apErr.hidden = true;
+      if (typeof apModal.showModal === "function") apModal.showModal(); else apModal.setAttribute("open", "");
+      document.documentElement.classList.add("modal-open");
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) apForm.elements.name.focus();
+    });
+
+    function apClose() {
+      if (typeof apModal.close === "function") apModal.close(); else apModal.removeAttribute("open");
+      document.documentElement.classList.remove("modal-open");
+    }
+    apModal.addEventListener("close", function () { document.documentElement.classList.remove("modal-open"); });
+    apModal.addEventListener("click", function (e) { if (e.target === apModal) apClose(); });
+    Array.prototype.forEach.call(apModal.querySelectorAll("[data-ap-close]"), function (b) {
+      b.addEventListener("click", apClose);
+    });
+
+    apForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = apForm.elements;
+      var name = f.name.value.trim();
+      if (!name) return;
+      apSubmit.disabled = true;
+      apSubmit.textContent = "Menyimpan...";
+      saveToSheet({ type: "account", kind: f.kind.value, name: name }).then(function () {
+        apClose();
+        showToast("Disimpan");
+        loadAccounts();
+      }).catch(function (err) {
+        apErr.textContent = "Gagal simpan: " + (err && err.message ? err.message : "cuba lagi");
+        apErr.hidden = false;
+      }).then(function () {
+        apSubmit.disabled = false;
+        apSubmit.textContent = "Simpan";
+      });
+    });
+  }
+
   /* ---------- Mula ---------- */
   document.title = "Money Tracker";
   overview.load();
+  loadAccounts();
 })();
