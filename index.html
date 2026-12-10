@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
 
@@ -66,7 +66,13 @@
   </section>
 
   <section class="hist" id="history" aria-labelledby="histTitle">
-    <h2 id="histTitle">Rekod Terkini</h2>
+    <div class="section-head section-head--bar">
+      <h2 id="histTitle">Rekod Terkini</h2>
+      <div class="filters">
+        <label class="select-wrap"><select id="histMonth" aria-label="Tapis bulan"></select></label>
+        <label class="select-wrap"><select id="histYear" aria-label="Tapis tahun"><option value="all">Semua tahun</option></select></label>
+      </div>
+    </div>
     <div id="histList"><div class="panel"><p>Memuatkan rekod...</p></div></div>
   </section>
 </main>
@@ -405,6 +411,6 @@
   </div>
 </dialog>
 
-<script src="script.js?v=47" defer></script>
+<script src="script.js?v=48" defer></script>
 </body>
 </html>
