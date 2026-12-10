@@ -92,7 +92,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 @media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}.stat{padding:.7rem .95rem .75rem}}
 
 /* Akaun & Platform */
-.ap h2{font-size:1.2rem;margin-bottom:.6rem}
+.ap h2,.hist h2{font-size:1.2rem;margin-bottom:.6rem}
 .ap-grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4rem}
 .ap-card,.ap-add{display:flex;align-items:center;gap:.45rem;min-width:0;padding:.3rem .5rem;border-radius:11px;animation:rise .45s var(--ease) both}
 .ap-card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
