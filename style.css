@@ -274,3 +274,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .acc-hist .record-note{margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--line)}
 .acc-hist .record-note.is-empty{display:none}
 .acc-hist .record-amount{align-self:center}
+
+/* ---------- Transfer ---------- */
+.record--transfer{border-left-color:var(--brand-2)}
+.record--transfer .record-amount{color:var(--brand-2)}
