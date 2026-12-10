@@ -851,6 +851,7 @@
     if (formHint) formHint.textContent = info.hint;
     if (txForm) txForm.elements.note.placeholder = info.placeholder;
     if (stepForm) stepForm.dataset.kind = type;   // warna borang ikut jenis
+    fillAccountSelect();                            // senarai akaun ikut jenis transaksi
     return true;
   }
 
@@ -1055,15 +1056,21 @@
     return s;
   }
 
-  // Pilihan akaun dalam borang transaksi (disembunyikan jika belum ada akaun)
+  // Pilihan akaun dalam borang transaksi.
+  // Income: hanya jenis "Akaun". Expense: semua akaun & platform.
+  // Medan disembunyikan jika tiada pilihan yang sesuai.
   function fillAccountSelect() {
     var sel = document.getElementById("txAccount");
     var field = document.getElementById("txAccountField");
     if (!sel || !field) return;
+    var isIncome = (currentType === "income");
+    var items = apList.filter(function (a) { return !isIncome || a.kind === "akaun"; });
+    var label = field.querySelector("label");
+    if (label && label.firstChild) label.firstChild.nodeValue = isIncome ? "Akaun " : "Akaun / Platform ";
     sel.textContent = "";
     sel.appendChild(option("", "Tiada"));
-    apList.forEach(function (a) { sel.appendChild(option(a.id, apCleanName(a.name))); });
-    field.hidden = !apList.length;
+    items.forEach(function (a) { sel.appendChild(option(a.id, apCleanName(a.name))); });
+    field.hidden = !items.length;
   }
 
   function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
