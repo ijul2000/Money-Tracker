@@ -38,8 +38,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .wl-card{fill:var(--amber)} .wl-body{fill:var(--brand)} .wl-flap{fill:var(--brand-2);stroke:#fff;stroke-width:1.6} .wl-dot{fill:#fff}
 .brand-name{font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5vw,1.45rem);line-height:1;letter-spacing:-.03em}
 .brand-name em{font-style:normal;color:var(--amber)}
-.btn-add{display:inline-flex;align-items:center;gap:.4rem;height:38px;padding:0 1rem 0 .8rem;border:0;border-radius:999px;background:var(--amber);color:#3a2a00;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .2s var(--ease),box-shadow .2s}
-.btn-add:hover{transform:translateY(-2px)} .btn-add:active{transform:scale(.95)}
+.btn-add{display:inline-flex;align-items:center;gap:.5rem;height:40px;padding:0 1.05rem 0 .3rem;border:0;border-radius:999px;background:#fff;color:var(--brand);font-weight:800;font-size:.9rem;letter-spacing:-.01em;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 10px 22px -10px rgba(0,0,0,.5);transition:transform .25s var(--ease),box-shadow .25s}
+.btn-add svg{box-sizing:content-box;width:18px;height:18px;padding:6px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#ff9f1c);color:#3a2a00;transition:transform .35s var(--ease)}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,255,255,.28),0 14px 26px -10px rgba(0,0,0,.55)}
+.btn-add:hover svg{transform:rotate(90deg)}
+.btn-add:active{transform:scale(.95)}
 
 /* ---------- Kandungan ---------- */
 main{max-width:var(--content-max);margin:0 auto;padding:1.5rem calc(var(--gutter) + env(safe-area-inset-right,0px)) calc(3rem + env(safe-area-inset-bottom,0px)) calc(var(--gutter) + env(safe-area-inset-left,0px))}
