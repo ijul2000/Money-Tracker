@@ -338,3 +338,12 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .spend-head strong{font-family:var(--head);font-size:1.15rem;color:var(--expense);font-variant-numeric:tabular-nums}
 .spend .breakdown{margin-top:.7rem}
 .spend .bd-bar{display:block;height:10px}
+
+/* Perbelanjaan padat: saiz sama dengan kad Akaun & Platform */
+.spend .card{padding:.5rem .65rem .6rem;border-radius:11px}
+.spend-head{font-size:.74rem}
+.spend-head strong{font-size:.8rem}
+.spend .breakdown{margin-top:.35rem;padding-top:.45rem;gap:.45rem}
+.spend .bd-item{font-size:.8rem;line-height:1.2;row-gap:.2rem;column-gap:.5rem}
+.spend .bd-pct{min-width:2.2rem}
+.spend .bd-bar{height:5px}
