@@ -967,6 +967,9 @@
     // Hantar borang (semua kategori income & expense) -> simpan ke Google Sheet
     if (txForm) {
       var submitBtn = txForm.querySelector(".btn-submit");
+      submitBtn.addEventListener("click", function () {
+        if (!apList.length) showToast("Tambah akaun dahulu di Akaun & Platform", true);
+      });
 
       txForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -975,6 +978,10 @@
         var f = txForm.elements;
         var amount = parseFloat(f.amount.value);
         if (!currentCategory || !f.date.value || !(amount > 0)) return;
+        if (!f.account || !f.account.value) {
+          showToast("Sila pilih akaun", true);
+          return;
+        }
 
         var detail = {
           type: currentType,
@@ -1064,12 +1071,11 @@
     if (!sel || !field) return;
     var keep = sel.value;
     sel.textContent = "";
-    sel.appendChild(option("", apList.length ? "Tiada" : "Belum ada akaun"));
+    sel.appendChild(option("", apList.length ? "Pilih akaun" : "Belum ada akaun - tambah dahulu"));
     apList.forEach(function (a) {
       var kind = a.kind === "platform" ? "Platform" : "Akaun";
       sel.appendChild(option(a.id, apCleanName(a.name) + " (" + kind + ")"));
     });
-    sel.disabled = !apList.length;
     if (keep) sel.value = keep;
     field.hidden = false;
   }
