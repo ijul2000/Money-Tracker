@@ -1,216 +1,260 @@
-/* =========================================================
-   Money Tracker - style.css (reka bentuk baharu)
-   ========================================================= */
-:root{
-  --bg:#f4f6ff; --surface:#fff; --ink:#1a1b3a; --muted:#6b6f95; --line:#e6e8fa; --soft:#eef0ff;
-  --brand:#5b4df0; --brand-2:#14b8e6; --amber:#ffd23f;
-  --income:#0fb67f; --income-bg:rgba(15,182,127,.14);
-  --expense:#ff4d7a; --expense-bg:rgba(255,77,122,.13);
-  --shadow:0 1px 2px rgba(40,40,120,.06),0 18px 36px -20px rgba(60,60,200,.28);
-  --r:24px; --ease:cubic-bezier(.22,.8,.26,1);
-  --gutter:1.1rem; --content-max:100%;
-  --head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0c0d1f;--surface:#161833;--ink:#eef0ff;--muted:#9a9fcf;--line:#272a52;--soft:#1e2147;
-    --income:#3ee0a5;--income-bg:rgba(62,224,165,.15);--expense:#ff7d9f;--expense-bg:rgba(255,125,159,.15);
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 36px -20px rgba(0,0,0,.7)}
-}
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-html.modal-open{overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;min-height:100dvh}
-button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4df0">
+<title>Money Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4df0'/%3E%3Crect x='6' y='10' width='20' height='14' rx='4' fill='%23fff'/%3E%3Crect x='16' y='15' width='10' height='5' rx='2.5' fill='%23ffd23f'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=40">
+</head>
+<body>
 
-/* ---------- Header ---------- */
-.site-header{position:sticky;top:0;z-index:50;color:#fff;
-  background:radial-gradient(600px 220px at 100% -40%,rgba(245,184,61,.35),transparent 65%),linear-gradient(135deg,var(--brand),var(--brand-2));
-  border-radius:0 0 22px 22px;box-shadow:0 14px 30px -18px rgba(91,77,240,.6);
-  padding:calc(.5rem + env(safe-area-inset-top,0px)) calc(var(--gutter) + env(safe-area-inset-right,0px)) .65rem calc(var(--gutter) + env(safe-area-inset-left,0px))}
-.header-inner{max-width:var(--content-max);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
-.brand{display:flex;align-items:center;gap:.55rem;margin-right:auto;color:inherit;text-decoration:none}
-.brand-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transform:rotate(-6deg);transition:transform .35s var(--ease)}
-.brand:hover .brand-logo{transform:rotate(0)}
-.brand-logo svg{width:23px;height:23px}
-.wl-card{fill:var(--amber)} .wl-body{fill:var(--brand)} .wl-flap{fill:var(--brand-2);stroke:#fff;stroke-width:1.6} .wl-dot{fill:#fff}
-.brand-name{font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5vw,1.45rem);line-height:1;letter-spacing:-.03em}
-.brand-name em{font-style:normal;color:var(--amber)}
-.btn-add{display:inline-flex;align-items:center;gap:.4rem;height:38px;padding:0 1rem 0 .8rem;border:0;border-radius:999px;background:var(--amber);color:#3a2a00;font-weight:700;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .2s var(--ease),box-shadow .2s}
-.btn-add:hover{transform:translateY(-2px)} .btn-add:active{transform:scale(.95)}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#dashboard" aria-label="Money Tracker">
+      <span class="brand-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="wl-card" d="M8 11 21.5 5.6a2 2 0 0 1 2.7 1.9V11z"/><rect class="wl-body" x="3.5" y="9.5" width="25" height="18.5" rx="5.5"/><rect class="wl-flap" x="17.5" y="15" width="11" height="8.5" rx="4.25"/><circle class="wl-dot" cx="22.6" cy="19.25" r="1.5"/></svg></span>
+      <span class="brand-name">Money <em>Tracker</em></span>
+    </a>
 
-/* ---------- Kandungan ---------- */
-main{max-width:var(--content-max);margin:0 auto;padding:1.5rem calc(var(--gutter) + env(safe-area-inset-right,0px)) calc(3rem + env(safe-area-inset-bottom,0px)) calc(var(--gutter) + env(safe-area-inset-left,0px))}
-section:not([hidden]){animation:rise .5s var(--ease) both;scroll-margin-top:5rem}
-main section+section{margin-top:2.75rem}
-.section-head{margin-bottom:1.1rem}
-.section-head--bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);letter-spacing:-.03em;line-height:1.1}
-.filters{display:flex;gap:.5rem}
-.select-wrap select{appearance:none;-webkit-appearance:none;min-height:42px;padding:.45rem 2.1rem .45rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%2362736d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right .85rem center/10px;font-weight:600;font-size:.88rem;box-shadow:var(--shadow)}
-.section-head--split{display:grid;gap:.85rem}
-.section-head--split .filters{order:2}
+    <button class="btn-add btn-add--desktop" type="button" data-action="add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Add</span>
+    </button>
+  </div>
+</header>
 
-/* ---------- Kad ---------- */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem 1.35rem;box-shadow:var(--shadow);animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
-.card-label{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600;color:var(--muted)}
-.card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:12px}
-.card--income .card-icon{background:var(--income-bg);color:var(--income)}
-.card--expense .card-icon{background:var(--expense-bg);color:var(--expense)}
-.amount{margin-top:.6rem;font-family:var(--head);font-weight:800;font-size:clamp(2rem,9vw,2.6rem);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.amount .cur,.dn-cur{font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0}
-.card--income .amount{color:var(--income)} .card--expense .amount{color:var(--expense)}
+<main>
+  <div class="stat-grid" id="statGrid">
+      <article class="stat stat--balance">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Baki Keseluruhan</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statBalance">&mdash;</span></p>
+        <p class="stat-sub" id="statBalanceSub"></p>
+      </article>
+      <article class="stat stat--salary">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="stat-label">Gaji</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statSalary">&mdash;</span></p>
+        <p class="stat-sub" id="statSalarySub"></p>
+      </article>
+      <article class="stat stat--gig">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l3-7h5l4 7M9 10 8 7H6"/></svg></span><span class="stat-label">Kerja Gig / Rider</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statGig">&mdash;</span></p>
+        <p class="stat-sub" id="statGigSub"></p>
+      </article>
+      <article class="stat stat--save">
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span><span class="stat-label">Simpanan</span></div>
+        <p class="stat-val"><small>RM</small> <span id="statSave">&mdash;</span></p>
+        <p class="stat-sub" id="statSaveSub"></p>
+      </article>
+    </div>
+</main>
 
-/* 4 kad ringkasan */
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-bottom:1.25rem}
-.stat{--c:var(--brand);position:relative;overflow:hidden;min-width:0;padding:.6rem .8rem .65rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .5s var(--ease) both}
-.stat:nth-child(2){animation-delay:70ms}.stat:nth-child(3){animation-delay:140ms}.stat:nth-child(4){animation-delay:210ms}
-.stat::after{content:"";position:absolute;right:-26px;top:-26px;width:60px;height:60px;border-radius:50%;background:var(--c);opacity:.12}
-.stat--salary{--c:var(--income)}.stat--gig{--c:#ff9f1c}.stat--save{--c:var(--brand-2)}
-.stat-top{display:flex;align-items:center;gap:.5rem}
-.stat-ico{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:9px;background:var(--c);color:#fff}
-.stat-label{font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.2}
-.stat-val{margin-top:.3rem;font-family:var(--head);font-weight:800;font-size:clamp(1.05rem,4.6vw,1.3rem);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.stat-val small{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0}
-.stat-val .is-neg{color:var(--expense)}
-.stat-sub{margin-top:.1rem;font-size:.68rem;line-height:1.2;color:var(--muted)}
-.stat--balance{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff}
-.stat--balance::after{background:#fff;opacity:.16}
-.stat--balance .stat-ico{background:rgba(255,255,255,.22)}
-.stat--balance .stat-label,.stat--balance .stat-sub,.stat--balance .stat-val small{color:rgba(255,255,255,.85)}
-.stat--balance .stat-val .is-neg{color:#ffd2dc}
-@media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}.stat{padding:.7rem .95rem .75rem}}
+<!-- MODAL: pilih jenis transaksi -->
+<dialog class="modal" id="addModal" aria-labelledby="addModalTitle">
+  <div class="modal-body">
 
-/* Donat */
-.dn-grid{display:grid;gap:1rem;margin-bottom:1rem}
-.dn-card--link{cursor:pointer;transition:transform .25s var(--ease)}
-@media(hover:hover){.dn-card--link:hover{transform:translateY(-3px)}}
-.dn-wrap{position:relative;width:min(100%,11.5rem);aspect-ratio:1;margin:.8rem auto 0}
-.dn-chart,.dn-chart svg{width:100%;height:100%;display:block}
-.dn-ring{stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;animation:ring 1s var(--ease) both}
-.dn-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.dn-total{font-family:var(--head);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dn-total.is-long{font-size:1.15rem}
-.card--income .dn-total{color:var(--income)} .card--expense .dn-total{color:var(--expense)}
+    <!-- Langkah 1: pilih jenis transaksi -->
+    <div class="modal-step" id="stepType">
+      <div class="modal-head">
+        <div class="grow">
+          <h2 id="addModalTitle">Add Transaction</h2>
+          <p>Pilih jenis transaksi.</p>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
 
-/* Cash flow */
-.cashflow{position:relative;margin-bottom:1rem}
-.cf-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
-.cf-legend{display:flex;gap:.9rem;font-size:.78rem;font-weight:600;color:var(--muted)}
-.cf-key::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.35rem;background:var(--income)}
-.cf-key--out::before{background:var(--expense)}
-.cf-chart svg{display:block;max-width:100%}
-.cf-grid{stroke:var(--line);stroke-dasharray:3 4}
-.cf-axis{fill:var(--muted);font-size:11px;font-weight:500}
-.cf-bar--in{fill:var(--income)} .cf-bar--out{fill:var(--expense)}
-.cf-hit{fill:transparent;cursor:pointer}
-.cf-col{transition:opacity .2s} .cf-chart:hover .cf-col:not(:hover){opacity:.55} .cf-col.is-active{opacity:1!important}
-.cf-tip{position:absolute;z-index:5;pointer-events:none;padding:.55rem .75rem;border-radius:14px;background:var(--ink);color:var(--bg);font-size:.78rem;line-height:1.4;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
-.cf-tip strong{display:block;margin-bottom:.15rem}
-.cf-tip .in{color:#6fe3b8} .cf-tip .out{color:#ff9b86}
-.cf-net{margin-top:.6rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
-.cf-net strong{font-family:var(--head);font-size:1.1rem;color:var(--ink)}
+      <div class="choices">
+        <button class="choice choice--income" type="button" data-type="income">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
+          <span class="choice-title">Income</span>
+          <span class="choice-desc">Wang masuk</span>
+        </button>
 
-.panel{padding:2rem 1.25rem;text-align:center;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--r)}
-.btn-retry{margin-top:.8rem;padding:.55rem 1.2rem;border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600}
+        <button class="choice choice--expense" type="button" data-type="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></span>
+          <span class="choice-title">Expense</span>
+          <span class="choice-desc">Wang keluar</span>
+        </button>
+      </div>
+    </div>
 
-/* Jumlah + pecahan kategori */
-.card--breakdown{width:100%}
-.breakdown{list-style:none;padding:.9rem 0 0;margin-top:1rem;border-top:1px dashed var(--line);display:grid;gap:.85rem}
-.breakdown:empty{display:none}
-.bd-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:.75rem;row-gap:.35rem;align-items:baseline;font-size:.88rem}
-.bd-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.bd-amt{font-variant-numeric:tabular-nums;color:var(--muted)}
-.bd-pct{min-width:2.6rem;text-align:right;font-weight:700;color:var(--income)}
-.bd-bar{grid-column:1/-1;height:7px;border-radius:99px;background:var(--income-bg);overflow:hidden}
-.bd-bar i{display:block;height:100%;border-radius:inherit;background:var(--income);animation:grow .8s var(--ease) both;transform-origin:left}
-.card--expense .bd-pct{color:var(--expense)} .card--expense .bd-bar{background:var(--expense-bg)} .card--expense .bd-bar i{background:var(--expense)}
+    <!-- Langkah 2: kategori Income -->
+    <div class="modal-step modal-step--sub" id="stepIncome" hidden>
+      <div class="modal-head">
+        <button class="modal-back" type="button" data-back aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="grow">
+          <h2>Income</h2>
+          <p>Pilih kategori income.</p>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
 
-/* Senarai rekod */
-.records{display:grid;gap:.6rem}
-.records-head{display:none}
-.record{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat amt" "date amt" "note note";gap:.1rem .8rem;padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--income);border-radius:18px;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
-.record--expense{border-left-color:var(--expense)}
-.record-cat{grid-area:cat;font-weight:700}
-.record-date{grid-area:date;font-size:.8rem;color:var(--muted)}
-.record-note{grid-area:note;margin-top:.4rem;padding-top:.4rem;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
-.record-note.is-empty{display:none}
-.record-amount{grid-area:amt;align-self:center;font-family:var(--head);font-weight:700;font-size:1.05rem;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--income)}
-.record--expense .record-amount{color:var(--expense)}
-.records-note{margin-top:1rem;text-align:center;font-size:.82rem;color:var(--muted)}
+      <div class="choices choices--list">
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="salary">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Salary</span>
+            <span class="choice-desc">Gaji</span>
+          </span>
+        </button>
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="overtime">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Overtime</span>
+            <span class="choice-desc">Kerja lebih masa</span>
+          </span>
+        </button>
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="extra-income">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Extra Income</span>
+            <span class="choice-desc">Pendapatan tambahan</span>
+          </span>
+        </button>
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="gig">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l3-7h5l4 7M9 10 8 7H6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Gig / Rider</span>
+            <span class="choice-desc">Kerja gig, rider delivery</span>
+          </span>
+        </button>
+        <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="balance">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Balance</span>
+            <span class="choice-desc">Baki sedia ada</span>
+          </span>
+        </button>
+      </div>
+    </div>
 
-/* ---------- Modal ---------- */
-.modal{border:0;padding:0;background:transparent;color:var(--ink);width:100%;max-width:100%;max-height:100%;margin:auto 0 0}
-.modal::backdrop{background:rgba(20,16,60,.55);backdrop-filter:blur(3px)}
-.modal[open]{animation:sheet .35s var(--ease) both}
-.modal-body{background:var(--surface);border-radius:28px 28px 0 0;padding:1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom,0px));max-height:88dvh;overflow:auto}
-.modal-head{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1.1rem}
-.modal-head .grow{flex:1;min-width:0}
-.modal-head h2{font-size:1.5rem}
-.modal-head p{color:var(--muted);font-size:.9rem}
-.modal-close,.modal-back{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border:0;border-radius:12px;background:var(--soft)}
-.choices{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.choices--list{grid-template-columns:1fr}
-.choice{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:1.1rem;text-align:left;border:1.5px solid var(--line);border-radius:20px;background:var(--surface);transition:transform .2s var(--ease),border-color .2s,background .2s}
-.choice:hover{transform:translateY(-2px)} .choice:active{transform:scale(.98)}
-.choice-icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:.5rem;border-radius:14px}
-.choice--income .choice-icon{background:var(--income-bg);color:var(--income)} .choice--expense .choice-icon{background:var(--expense-bg);color:var(--expense)}
-.choice--income:hover{border-color:var(--income)} .choice--expense:hover{border-color:var(--expense)}
-.choice-title{font-family:var(--head);font-weight:700;font-size:1.1rem}
-.choice-desc{font-size:.82rem;color:var(--muted)}
-.choice--row{flex-direction:row;align-items:center;gap:.9rem;padding:.8rem 1rem}
-.choice--row .choice-icon{margin:0}
-.choice-text{display:flex;flex-direction:column}
-.choice--row .choice-title{font-size:1rem}
+    <!-- Langkah 2: kategori Expense -->
+    <div class="modal-step modal-step--sub" id="stepExpense" hidden>
+      <div class="modal-head">
+        <button class="modal-back" type="button" data-back aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="grow">
+          <h2>Expense</h2>
+          <p>Pilih kategori expense.</p>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
 
-/* Borang */
-.tx-form{display:grid;gap:1rem}
-.field label{display:block;margin-bottom:.35rem;font-size:.85rem;font-weight:600}
-.optional{font-weight:400;color:var(--muted)}
-.field input,.field textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);transition:border-color .2s,box-shadow .2s}
-.field input:focus,.field textarea:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(91,77,240,.2)}
-.field textarea{resize:vertical;min-height:5rem}
-.input-money{position:relative}
-.input-prefix{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
-.input-money input{padding-left:3.1rem;font-family:var(--head);font-weight:700;font-size:1.4rem}
-.btn-submit{min-height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:700;font-size:1rem;box-shadow:0 12px 22px -12px var(--brand);transition:transform .2s var(--ease),opacity .2s}
-.btn-submit:active{transform:scale(.98)} .btn-submit:disabled{opacity:.6}
-#stepForm[data-kind="expense"] .btn-submit{background:linear-gradient(135deg,#ff7a45,var(--expense));box-shadow:0 12px 22px -12px var(--expense)}
+      <div class="choices choices--list">
+        <button class="choice choice--expense choice--row" type="button" data-category="food-drink" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Food &amp; Drink</span>
+            <span class="choice-desc">Makan &amp; minum</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="shopping" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Shopping</span>
+            <span class="choice-desc">Membeli-belah</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="home" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Home</span>
+            <span class="choice-desc">Rumah</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="bill-fee" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Bill &amp; Fee</span>
+            <span class="choice-desc">Bil &amp; yuran</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="entertainment" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Entertainment</span>
+            <span class="choice-desc">Hiburan</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="loan" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Loan</span>
+            <span class="choice-desc">Pinjaman</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="groceries" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-1L19 8H6"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Groceries</span>
+            <span class="choice-desc">Barang dapur</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="transport" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/><path d="M5 12h14"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Transport</span>
+            <span class="choice-desc">Pengangkutan</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="savings" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Savings</span>
+            <span class="choice-desc">Simpanan</span>
+          </span>
+        </button>
+        <button class="choice choice--expense choice--row" type="button" data-category="medical" data-kind="expense">
+          <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <span class="choice-text">
+            <span class="choice-title">Medical</span>
+            <span class="choice-desc">Perubatan</span>
+          </span>
+        </button>
+      </div>
+    </div>
 
-/* Toast */
-.toast{position:fixed;left:50%;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));z-index:100;max-width:calc(100% - 2rem);padding:.75rem 1.2rem;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
-.toast.is-show{opacity:1;transform:translate(-50%,0)}
-.toast--error{background:var(--expense);color:#fff}
+    <!-- Langkah 3: borang transaksi income (semua kategori) -->
+    <div class="modal-step modal-step--sub" id="stepForm" hidden>
+      <div class="modal-head">
+        <button class="modal-back" type="button" data-back-form aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="grow">
+          <h2 id="txFormTitle">Salary</h2>
+          <p id="txFormHint">Isi maklumat gaji.</p>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
 
-/* ---------- Animasi ---------- */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes sheet{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ring{from{stroke-dasharray:0 300}to{stroke-dasharray:300 0}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+      <form class="tx-form" id="txForm">
+        <div class="field">
+          <label for="txDate">Tarikh</label>
+          <input type="date" id="txDate" name="date" required>
+        </div>
 
-/* ---------- Tablet & desktop ---------- */
-@media(min-width:640px){
-  :root{--gutter:2rem;--content-max:760px}
-  .btn-add{order:2}
-  .header-inner{flex-wrap:nowrap}
-  .dn-grid{grid-template-columns:1fr 1fr}
-  .card--breakdown{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);grid-template-areas:"label bd" "amount bd";grid-template-rows:auto 1fr;column-gap:2rem}
-  .card--breakdown .card-label{grid-area:label} .card--breakdown .amount{grid-area:amount;align-self:start}
-  .card--breakdown .breakdown{grid-area:bd;margin:0;padding:0 0 0 2rem;border-top:0;border-left:1px dashed var(--line);grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.95rem 2rem;align-content:center}
-  .records-head{display:grid;grid-template-columns:8rem 10rem 1fr 9rem;gap:1rem;padding:0 1.25rem .5rem;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .records-head span:last-child{text-align:right}
-  .record{grid-template-columns:8rem 10rem 1fr 9rem;grid-template-areas:"date cat note amt";align-items:center;gap:1rem;padding:.85rem 1.25rem}
-  .record-note{margin:0;padding:0;border:0} .record-note.is-empty{display:block}
-  .record-amount{text-align:right}
-  .modal{max-width:460px;margin:auto}
-  .modal-body{border-radius:28px;max-height:90dvh}
-}
-@media(min-width:1024px){
-  :root{--gutter:3rem;--content-max:1080px}
-  .site-header{padding-top:calc(.7rem + env(safe-area-inset-top,0px));padding-bottom:.8rem}
-  main{padding-top:2.25rem}
-}
-@media(min-width:1440px){:root{--content-max:1240px}}
+        <div class="field">
+          <label for="txAmount">Amount</label>
+          <div class="input-money">
+            <span class="input-prefix" aria-hidden="true">RM</span>
+            <input type="number" id="txAmount" name="amount" inputmode="decimal"
+                   min="0.01" step="0.01" placeholder="0.00" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="txNote">Note <span class="optional">(tidak wajib)</span></label>
+          <textarea id="txNote" name="note" rows="3" maxlength="200" placeholder="Contoh: Gaji bulan Oktober"></textarea>
+        </div>
+
+        <button class="btn-submit" type="submit">Simpan</button>
+      </form>
+    </div>
+
+  </div>
+</dialog>
+
+<script src="script.js?v=30" defer></script>
+</body>
+</html>
