@@ -1038,14 +1038,6 @@
     });
   });
 
-  // Butang Transfer (fungsi transfer belum disambung)
-  Array.prototype.forEach.call(document.querySelectorAll('[data-action="transfer"]'), function (b) {
-    b.addEventListener("click", function () {
-      document.dispatchEvent(new CustomEvent("transfer-open"));
-      showToast("Fungsi transfer akan datang");
-    });
-  });
-
   /* ---------- Akaun & Platform ---------- */
   var apGrid = document.getElementById("apGrid");
   var apAddBtn = document.getElementById("apAdd");
@@ -1053,7 +1045,7 @@
   var apForm = document.getElementById("apForm");
   var apErr = document.getElementById("apErr");
   var apMenu = document.getElementById("apMenu");
-  var apList = [], apIncome = [], apExpense = [];
+  var apList = [], apIncome = [], apExpense = [], apTransfer = [];
   var apOpenMenu = null;   // diisi di bawah: buka menu Edit / Padam untuk satu kad
 
   // Jumlah satu akaun/platform = income - expense yang dikaitkan dengannya
@@ -1061,6 +1053,10 @@
     var s = 0;
     apIncome.forEach(function (r) { if (r.account === id) s += Number(r.amount || 0); });
     apExpense.forEach(function (r) { if (r.account === id) s -= Number(r.amount || 0); });
+    apTransfer.forEach(function (r) {
+      if (r.to === id) s += Number(r.amount || 0);
+      if (r.from === id) s -= Number(r.amount || 0);
+    });
     return s;
   }
 
@@ -1134,6 +1130,7 @@
     var all = [];
     apIncome.forEach(function (r) { all.push({ type: "income", r: r }); });
     apExpense.forEach(function (r) { all.push({ type: "expense", r: r }); });
+    apTransfer.forEach(function (r) { all.push({ type: "transfer", r: r }); });
 
     if (!all.length) {
       var box = el("div", "panel");
@@ -1166,15 +1163,22 @@
       var item = el("article", "record record--" + it.type);
       item.style.setProperty("--i", Math.min(i, 12));
 
-      var dateTxt = fmtDate(r.date) + (r.account && accName[r.account] ? " \u00b7 " + accName[r.account] : "");
+      var dateTxt, catTxt;
+      if (it.type === "transfer") {
+        dateTxt = fmtDate(r.date);
+        catTxt = "Transfer: " + (accName[r.from] || "?") + " \u2192 " + (accName[r.to] || "?");
+      } else {
+        dateTxt = fmtDate(r.date) + (r.account && accName[r.account] ? " \u00b7 " + accName[r.account] : "");
+        catTxt = catLabel(it.type, r.category);
+      }
       item.appendChild(el("span", "record-date", dateTxt));
-      item.appendChild(el("span", "record-cat", catLabel(it.type, r.category)));
+      item.appendChild(el("span", "record-cat", catTxt));
 
       var note = String(r.note == null ? "" : r.note).replace(/^'(?=[=+\-@])/, "");
       item.appendChild(el("span", note ? "record-note" : "record-note is-empty", note || "\u2014"));
 
       item.appendChild(el("span", "record-amount",
-        (it.type === "income" ? "+ " : "\u2212 ") + fmtMoney(r.amount)));
+        (it.type === "income" ? "+ " : it.type === "expense" ? "\u2212 " : "") + fmtMoney(r.amount)));
       list.appendChild(item);
     });
     histList.appendChild(list);
@@ -1197,6 +1201,9 @@
     var all = [];
     apIncome.forEach(function (r) { if (r.account === acc.id) all.push({ type: "income", r: r }); });
     apExpense.forEach(function (r) { if (r.account === acc.id) all.push({ type: "expense", r: r }); });
+    apTransfer.forEach(function (r) { if (r.from === acc.id || r.to === acc.id) all.push({ type: "transfer", r: r }); });
+    var nameOf = {};
+    apList.forEach(function (x) { nameOf[x.id] = apCleanName(x.name); });
     all.sort(function (a, b) {
       var da = String(a.r.date), db = String(b.r.date);
       if (da !== db) return da < db ? 1 : -1;
@@ -1226,12 +1233,15 @@
         var r = it.r;
         var item = el("article", "record record--" + it.type);
         item.style.setProperty("--i", Math.min(i, 12));
+        var incoming = (it.type === "income") || (it.type === "transfer" && r.to === acc.id);
+        var catTxt = it.type === "transfer"
+          ? (incoming ? "Transfer masuk dari " + (nameOf[r.from] || "?") : "Transfer keluar ke " + (nameOf[r.to] || "?"))
+          : catLabel(it.type, r.category);
         item.appendChild(el("span", "record-date", fmtDate(r.date)));
-        item.appendChild(el("span", "record-cat", catLabel(it.type, r.category)));
+        item.appendChild(el("span", "record-cat", catTxt));
         var note = String(r.note == null ? "" : r.note).replace(/^'(?=[=+\-@])/, "");
         item.appendChild(el("span", note ? "record-note" : "record-note is-empty", note || "\u2014"));
-        item.appendChild(el("span", "record-amount",
-          (it.type === "income" ? "+ " : "\u2212 ") + fmtMoney(r.amount)));
+        item.appendChild(el("span", "record-amount", (incoming ? "+ " : "\u2212 ") + fmtMoney(r.amount)));
         list.appendChild(item);
       });
       box.appendChild(list);
@@ -1267,6 +1277,7 @@
         if (!out || !out.ok) return;
         apIncome = out.income || [];
         apExpense = out.expense || [];
+        apTransfer = out.transfers || [];
         renderAccounts(out.accounts || []);
         renderHistory();
       })
@@ -1454,6 +1465,104 @@
       });
     }
   }
+
+  /* ---------- Transfer antara akaun / platform ---------- */
+  (function () {
+    var dlg = document.getElementById("trModal");
+    var form = document.getElementById("trForm");
+    if (!dlg || !form) return;
+    var selFrom = document.getElementById("trFrom");
+    var selTo = document.getElementById("trTo");
+    var errEl = document.getElementById("trErr");
+    var submit = form.querySelector(".btn-submit");
+
+    function showErr(msg) { errEl.textContent = msg; errEl.hidden = false; }
+
+    function fillSelects() {
+      [selFrom, selTo].forEach(function (sel) {
+        sel.textContent = "";
+        sel.appendChild(option("", sel === selFrom ? "Pilih akaun asal" : "Pilih akaun destinasi"));
+        apList.forEach(function (a) {
+          var total = apTotal(a.id);
+          var kind = a.kind === "platform" ? "Platform" : "Akaun";
+          sel.appendChild(option(a.id, apCleanName(a.name) + " (" + kind + ") \u2013 " +
+            (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
+        });
+      });
+    }
+
+    // Akaun yang sama tidak boleh dipilih di kedua-dua belah
+    function syncOptions() {
+      Array.prototype.forEach.call(selFrom.options, function (o) { o.disabled = !!o.value && o.value === selTo.value; });
+      Array.prototype.forEach.call(selTo.options, function (o) { o.disabled = !!o.value && o.value === selFrom.value; });
+    }
+
+    function open() {
+      if (apList.length < 2) {
+        showToast("Perlu sekurang-kurangnya 2 akaun / platform untuk transfer", true);
+        return;
+      }
+      fillSelects();
+      form.reset();
+      form.elements.date.value = todayISO();
+      errEl.hidden = true;
+      syncOptions();
+      apOpenDlg(dlg);
+    }
+
+    function close() {
+      if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-action="transfer"]'), function (b) {
+      b.addEventListener("click", open);
+    });
+
+    selFrom.addEventListener("change", syncOptions);
+    selTo.addEventListener("change", syncOptions);
+
+    dlg.addEventListener("close", function () {
+      if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open");
+    });
+    dlg.addEventListener("click", function (e) {
+      if (e.target === dlg || e.target.closest("[data-tr-close]")) close();
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.dataset.busy === "1") return;
+      errEl.hidden = true;
+
+      var f = form.elements;
+      var amount = parseFloat(f.amount.value);
+      if (!f.from.value || !f.to.value) { showErr("Sila pilih kedua-dua akaun."); return; }
+      if (f.from.value === f.to.value) { showErr("Akaun asal dan destinasi mesti berbeza."); return; }
+      if (!(amount > 0) || !f.date.value) return;
+      if (!SHEET_URL) { showErr("URL Google Sheet belum diset dalam script.js"); return; }
+
+      form.dataset.busy = "1";
+      submit.disabled = true;
+      submit.textContent = "Memindahkan...";
+      saveToSheet({
+        type: "transfer",
+        date: f.date.value,
+        from: f.from.value,
+        to: f.to.value,
+        amount: Math.round(amount * 100) / 100,
+        note: f.note.value.trim()
+      }).then(function () {
+        close();
+        showToast("Transfer berjaya");
+        loadAccounts();
+      }).catch(function (err) {
+        showErr("Gagal transfer: " + (err && err.message ? err.message : "cuba lagi"));
+      }).then(function () {
+        form.dataset.busy = "0";
+        submit.disabled = false;
+        submit.textContent = "Transfer";
+      });
+    });
+  })();
 
   /* ---------- Mula ---------- */
   document.title = "Money Tracker";
