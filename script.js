@@ -630,10 +630,6 @@
     }
 
     /* ----- 2 kad ringkasan di atas Overview ----- */
-    function sumCat(list, cat) {
-      return sum(list.filter(function (r) { return r.category === cat; }));
-    }
-
     function setStat(id, value, sub, signed) {
       var v = document.getElementById(id);
       var s = document.getElementById(id + "Sub");
@@ -647,7 +643,7 @@
     function renderStats() {
       // Semua kad: jumlah keseluruhan semua rekod (tiada penapis bulan / tahun)
       setStat("statBalance", sum(data.income) - sum(data.expense), "", true);
-      setStat("statSave", sumCat(data.expense, "savings"), "");
+      // Kad Simpanan diisi dalam renderAccounts (jumlah baki akaun jenis Simpanan)
     }
 
     function render() {
@@ -1104,6 +1100,13 @@
       group.appendChild(groups[k]);
       apGrid.insertBefore(group, apAddBtn);
     });
+    // Kad Simpanan: jumlah baki semua akaun jenis Simpanan
+    var saveEl = document.getElementById("statSave");
+    if (saveEl) {
+      var save = list.reduce(function (s, a) { return apKind(a) === "simpanan" ? s + apTotal(a.id) : s; }, 0);
+      saveEl.textContent = (save < 0 ? "\u2212" : "") + fmtNum(Math.abs(save));
+      saveEl.classList.toggle("is-neg", save < 0);
+    }
     list.forEach(function (a, i) {
       var kind = apKind(a);
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
