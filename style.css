@@ -64,24 +64,24 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .card--income .amount{color:var(--income)} .card--expense .amount{color:var(--expense)}
 
 /* 4 kad ringkasan */
-.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.5rem}
-.stat{--c:var(--brand);position:relative;overflow:hidden;min-width:0;padding:.95rem 1rem;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .5s var(--ease) both}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-bottom:1.25rem}
+.stat{--c:var(--brand);position:relative;overflow:hidden;min-width:0;padding:.6rem .8rem .65rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .5s var(--ease) both}
 .stat:nth-child(2){animation-delay:70ms}.stat:nth-child(3){animation-delay:140ms}.stat:nth-child(4){animation-delay:210ms}
-.stat::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--c);opacity:.12}
+.stat::after{content:"";position:absolute;right:-26px;top:-26px;width:60px;height:60px;border-radius:50%;background:var(--c);opacity:.12}
 .stat--salary{--c:var(--income)}.stat--gig{--c:#ff9f1c}.stat--save{--c:var(--brand-2)}
 .stat-top{display:flex;align-items:center;gap:.5rem}
-.stat-ico{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:11px;background:var(--c);color:#fff}
-.stat-label{font-size:.8rem;font-weight:700;color:var(--muted);line-height:1.2}
-.stat-val{margin-top:.6rem;font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5.2vw,1.55rem);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-ico{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:9px;background:var(--c);color:#fff}
+.stat-label{font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.2}
+.stat-val{margin-top:.3rem;font-family:var(--head);font-weight:800;font-size:clamp(1.05rem,4.6vw,1.3rem);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stat-val small{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0}
 .stat-val .is-neg{color:var(--expense)}
-.stat-sub{margin-top:.25rem;font-size:.74rem;color:var(--muted)}
+.stat-sub{margin-top:.1rem;font-size:.68rem;line-height:1.2;color:var(--muted)}
 .stat--balance{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff}
 .stat--balance::after{background:#fff;opacity:.16}
 .stat--balance .stat-ico{background:rgba(255,255,255,.22)}
 .stat--balance .stat-label,.stat--balance .stat-sub,.stat--balance .stat-val small{color:rgba(255,255,255,.85)}
 .stat--balance .stat-val .is-neg{color:#ffd2dc}
-@media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}.stat{padding:1.1rem 1.15rem}}
+@media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}.stat{padding:.7rem .95rem .75rem}}
 
 /* Donat */
 .dn-grid{display:grid;gap:1rem;margin-bottom:1rem}
