@@ -1099,7 +1099,7 @@
       var card = el("button", "ap-card ap-card--" + kind);
       card.type = "button";
       card.setAttribute("aria-label", "Pilihan untuk " + name);
-      card.addEventListener("click", function () { if (apOpenMenu) apOpenMenu(a); });
+      card.addEventListener("click", function () { openAccHistory(a); });
       card.style.animationDelay = Math.min(i, 12) * 40 + "ms";
       var badge = el("span", "ap-badge", null);
       if (/^data:image\/(png|jpeg|webp);base64,/.test(String(a.logo || ""))) {
@@ -1183,6 +1183,80 @@
       histList.appendChild(el("p", "records-note",
         "Menunjukkan " + HIST_MAX + " rekod terkini daripada " + all.length + "."));
     }
+  }
+
+  /* ---------- Rekod transaksi bagi satu akaun / platform ---------- */
+  var apHist = document.getElementById("apHist");
+  var apHistCur = null;
+
+  function openAccHistory(acc) {
+    if (!apHist) { if (apOpenMenu) apOpenMenu(acc); return; }
+    apHistCur = acc;
+    document.getElementById("apHistTitle").textContent = apCleanName(acc.name);
+
+    var all = [];
+    apIncome.forEach(function (r) { if (r.account === acc.id) all.push({ type: "income", r: r }); });
+    apExpense.forEach(function (r) { if (r.account === acc.id) all.push({ type: "expense", r: r }); });
+    all.sort(function (a, b) {
+      var da = String(a.r.date), db = String(b.r.date);
+      if (da !== db) return da < db ? 1 : -1;
+      var ta = String(a.r.timestamp), tb = String(b.r.timestamp);
+      return ta === tb ? 0 : (ta < tb ? 1 : -1);
+    });
+
+    document.getElementById("apHistSub").textContent =
+      (acc.kind === "platform" ? "Platform" : "Akaun") + " \u00b7 " + all.length + " rekod";
+
+    var total = apTotal(acc.id);
+    var totalEl = document.getElementById("apHistTotal");
+    totalEl.textContent = "";
+    totalEl.appendChild(el("span", null, "Baki"));
+    totalEl.appendChild(el("strong", total < 0 ? "is-neg" : "",
+      (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
+
+    var box = document.getElementById("apHistList");
+    box.textContent = "";
+    if (!all.length) {
+      var p = el("div", "panel");
+      p.appendChild(el("p", null, "Belum ada transaksi untuk akaun ini."));
+      box.appendChild(p);
+    } else {
+      var list = el("div", "records");
+      all.forEach(function (it, i) {
+        var r = it.r;
+        var item = el("article", "record record--" + it.type);
+        item.style.setProperty("--i", Math.min(i, 12));
+        item.appendChild(el("span", "record-date", fmtDate(r.date)));
+        item.appendChild(el("span", "record-cat", catLabel(it.type, r.category)));
+        var note = String(r.note == null ? "" : r.note).replace(/^'(?=[=+\-@])/, "");
+        item.appendChild(el("span", note ? "record-note" : "record-note is-empty", note || "\u2014"));
+        item.appendChild(el("span", "record-amount",
+          (it.type === "income" ? "+ " : "\u2212 ") + fmtMoney(r.amount)));
+        list.appendChild(item);
+      });
+      box.appendChild(list);
+    }
+    apHist.querySelector(".modal-body").scrollTop = 0;
+    apOpenDlg(apHist);
+  }
+
+  function closeAccHistory() {
+    if (!apHist) return;
+    if (typeof apHist.close === "function") apHist.close(); else apHist.removeAttribute("open");
+  }
+
+  if (apHist) {
+    apHist.addEventListener("close", function () {
+      if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open");
+    });
+    apHist.addEventListener("click", function (e) {
+      if (e.target === apHist || e.target.closest("[data-ap-hist-close]")) { closeAccHistory(); return; }
+      if (e.target.closest("#apHistEdit") && apHistCur) {
+        var acc = apHistCur;
+        closeAccHistory();
+        if (apOpenMenu) apOpenMenu(acc);
+      }
+    });
   }
 
   function loadAccounts() {
