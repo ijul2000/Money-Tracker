@@ -646,10 +646,10 @@
 
     function renderStats() {
       // Semua kad: jumlah keseluruhan semua rekod (tiada penapis bulan / tahun)
-      setStat("statBalance", sum(data.income) - sum(data.expense), "Income \u2212 Expense", true);
-      setStat("statSalary", sumCat(data.income, "salary"), "Jumlah keseluruhan");
-      setStat("statGig", sumCat(data.income, "gig"), "Jumlah keseluruhan");
-      setStat("statSave", sumCat(data.expense, "savings"), "Jumlah keseluruhan");
+      setStat("statBalance", sum(data.income) - sum(data.expense), "", true);
+      setStat("statSalary", sumCat(data.income, "salary"), "");
+      setStat("statGig", sumCat(data.income, "gig"), "");
+      setStat("statSave", sumCat(data.expense, "savings"), "");
     }
 
     function render() {
