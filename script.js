@@ -1100,13 +1100,14 @@
       group.appendChild(groups[k]);
       apGrid.insertBefore(group, apAddBtn);
     });
-    // Kad Simpanan: jumlah baki semua akaun jenis Simpanan
-    var saveEl = document.getElementById("statSave");
-    if (saveEl) {
-      var save = list.reduce(function (s, a) { return apKind(a) === "simpanan" ? s + apTotal(a.id) : s; }, 0);
-      saveEl.textContent = (save < 0 ? "\u2212" : "") + fmtNum(Math.abs(save));
-      saveEl.classList.toggle("is-neg", save < 0);
-    }
+    // Kad Baki Semasa = jumlah akaun Biasa; kad Simpanan = jumlah akaun Simpanan
+    [["statCurrent", "akaun"], ["statSave", "simpanan"]].forEach(function (c) {
+      var box = document.getElementById(c[0]);
+      if (!box) return;
+      var total = list.reduce(function (s, a) { return apKind(a) === c[1] ? s + apTotal(a.id) : s; }, 0);
+      box.textContent = (total < 0 ? "\u2212" : "") + fmtNum(Math.abs(total));
+      box.classList.toggle("is-neg", total < 0);
+    });
     list.forEach(function (a, i) {
       var kind = apKind(a);
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
