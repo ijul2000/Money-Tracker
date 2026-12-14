@@ -1,5 +1,5 @@
 /* =========================================================
-   Money Tracker - style.css (reka bentuk baharu)
+   Money Tracker - style.css (new design)
    ========================================================= */
 :root{
   --bg:#f4f6ff; --surface:#fff; --ink:#1a1b3a; --muted:#6b6f95; --line:#e6e8fa; --soft:#eef0ff;
@@ -49,7 +49,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .btn-transfer:hover{transform:translateY(-2px);background:rgba(255,255,255,.3)}
 .btn-transfer:active{transform:scale(.95)}
 
-/* ---------- Kandungan ---------- */
+/* ---------- Content ---------- */
 main{max-width:var(--content-max);margin:0 auto;padding:1.5rem calc(var(--gutter) + env(safe-area-inset-right,0px)) calc(3rem + env(safe-area-inset-bottom,0px)) calc(var(--gutter) + env(safe-area-inset-left,0px))}
 section:not([hidden]){animation:rise .5s var(--ease) both;scroll-margin-top:5rem}
 main section+section{margin-top:2.75rem}
@@ -71,7 +71,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .amount .cur,.dn-cur{font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0}
 .card--income .amount{color:var(--income)} .card--expense .amount{color:var(--expense)}
 
-/* Kad ringkasan: Baki Semasa | Simpanan, kemudian Baki Keseluruhan penuh */
+/* Summary cards: Current Balance | Savings, then a full-width Total Balance */
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-bottom:1.25rem}
 .stat{--c:var(--brand);position:relative;overflow:hidden;min-width:0;padding:.6rem .8rem .65rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);animation:rise .5s var(--ease) both}
 .stat:nth-child(2){animation-delay:70ms}.stat:nth-child(3){animation-delay:140ms}.stat:nth-child(4){animation-delay:210ms}
@@ -93,7 +93,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .stat--balance .stat-val .is-neg{color:#ffd2dc}
 @media(min-width:640px){.stat-grid{gap:.9rem}.stat{padding:.7rem .95rem .75rem}}
 
-/* Akaun & Platform */
+/* Accounts & Platforms */
 .ap h2,.hist h2{font-size:1.2rem;margin-bottom:.6rem}
 .ap-grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4rem}
 .ap-card,.ap-add{display:flex;align-items:center;gap:.45rem;min-width:0;padding:.3rem .5rem;border-radius:11px;animation:rise .45s var(--ease) both}
@@ -135,7 +135,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .seg input:focus-visible+span{outline:2px solid var(--brand-2);outline-offset:2px}
 .ap-err{color:var(--expense);font-size:.85rem;font-weight:600}
 
-/* Donat */
+/* Donut */
 .dn-grid{display:grid;gap:1rem;margin-bottom:1rem}
 .dn-card--link{cursor:pointer;transition:transform .25s var(--ease)}
 @media(hover:hover){.dn-card--link:hover{transform:translateY(-3px)}}
@@ -168,7 +168,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .panel{padding:2rem 1.25rem;text-align:center;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--r)}
 .btn-retry{margin-top:.8rem;padding:.55rem 1.2rem;border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600}
 
-/* Jumlah + pecahan kategori */
+/* Total + category breakdown */
 .card--breakdown{width:100%}
 .breakdown{list-style:none;padding:.9rem 0 0;margin-top:1rem;border-top:1px dashed var(--line);display:grid;gap:.85rem}
 .breakdown:empty{display:none}
@@ -180,7 +180,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .bd-bar i{display:block;height:100%;border-radius:inherit;background:var(--income);animation:grow .8s var(--ease) both;transform-origin:left}
 .card--expense .bd-pct{color:var(--expense)} .card--expense .bd-bar{background:var(--expense-bg)} .card--expense .bd-bar i{background:var(--expense)}
 
-/* Senarai rekod */
+/* Record list */
 .records{display:grid;gap:.6rem}
 .records-head{display:none}
 .record{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat amt" "date amt" "note note";gap:.1rem .8rem;padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--income);border-radius:18px;animation:rise .45s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
@@ -238,7 +238,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 .toast--error{background:var(--expense);color:#fff}
 
-/* ---------- Animasi ---------- */
+/* ---------- Animations ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sheet{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -270,7 +270,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 }
 @media(min-width:1440px){:root{--content-max:1240px}}
 
-/* ---------- Rekod bagi satu akaun / platform ---------- */
+/* ---------- Records for one account / platform ---------- */
 .acc-total{margin:-.3rem 0 1rem;padding:.7rem 1rem;border-radius:16px;background:var(--soft);display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:.85rem;color:var(--muted)}
 .acc-total strong{font-family:var(--head);font-size:1.15rem;color:var(--income);font-variant-numeric:tabular-nums}
 .acc-total strong.is-neg{color:var(--expense)}
@@ -283,7 +283,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .record--transfer{border-left-color:var(--brand-2)}
 .record--transfer .record-amount{color:var(--brand-2)}
 
-/* ---------- Mobile & borang seragam ---------- */
+/* ---------- Mobile & uniform forms ---------- */
 .tx-form>*,.field{min-width:0}
 .field input:not([type=radio]):not([type=file]),
 .field select{display:block;width:100%;max-width:100%;min-width:0;height:52px;padding-top:0;padding-bottom:0;font-size:16px;line-height:normal;box-sizing:border-box}
@@ -312,26 +312,26 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
   .stat-label{font-size:.7rem}
 }
 
-/* Tarikh: teks di tengah secara menegak (iOS Safari letak di atas) */
+/* Date: vertically centred text (iOS Safari puts it at the top) */
 .tx-form .field input[type=date]{display:flex;align-items:center;line-height:1.2;padding-top:0;padding-bottom:0}
 .tx-form .field input[type=date]::-webkit-date-and-time-value{display:flex;align-items:center;height:100%;min-height:1.2em;margin:0;text-align:left}
 .tx-form .field input[type=date]::-webkit-datetime-edit{display:flex;align-items:center;height:100%;padding:0;margin:0}
 .tx-form .field input[type=date]::-webkit-datetime-edit-fields-wrapper{display:flex;align-items:center;padding:0}
 
-/* Rekod Terkini: penapis bulan & tahun */
+/* Recent Records: month & year filters */
 .hist .section-head{margin-bottom:.6rem;gap:.5rem .75rem}
 .hist .section-head h2{margin-bottom:0}
 .hist .filters{flex-wrap:wrap}
 .hist .filters{gap:.4rem}
 .hist .select-wrap select{font-size:16px;font-weight:600;line-height:1.2;min-height:0;height:32px;padding:0 1.7rem 0 .7rem;background-position:right .6rem center;background-size:8px;max-width:100%}
 
-/* Telefon: tetingkap akaun di tengah skrin (bukan melekat di bawah) */
+/* Phone: account window centred on screen (not stuck to the bottom) */
 @media(max-width:639px){
   #apHist,#apMenu,#apModal{margin:auto;width:calc(100% - 2rem)}
   #apHist .modal-body,#apMenu .modal-body,#apModal .modal-body{border-radius:24px;max-height:80dvh;padding-bottom:1.25rem}
 }
 
-/* Perbelanjaan ikut kategori */
+/* Spending by category */
 .spend h2{font-size:1.2rem;margin-bottom:.6rem}
 .spend .card{padding:1rem 1.1rem}
 .spend-head{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-size:.85rem;font-weight:600;color:var(--muted)}
@@ -339,7 +339,7 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .spend .breakdown{margin-top:.7rem}
 .spend .bd-bar{display:block;height:10px}
 
-/* Perbelanjaan padat: saiz sama dengan kad Akaun & Platform */
+/* Compact spending: same size as the Accounts & Platforms card */
 .spend .card{padding:.5rem .65rem .6rem;border-radius:11px}
 .spend-head{font-size:.74rem}
 .spend-head strong{font-size:.8rem}
