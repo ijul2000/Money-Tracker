@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  // URL Web App Google Apps Script (Deploy > Web app > salin URL berakhir /exec)
+  // Google Apps Script Web App URL (Deploy > Web app > copy the URL ending in /exec)
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbwih6nimzaC79N9YP3CsaaEyagJuYdMmSF2-l41Kr_WYZl7A3xk9rnu4jbWObdf4VZvSw/exec";
 
   var PAGES = ["dashboard", "income", "expense"];
@@ -16,17 +16,17 @@
 
   var addButtons = Array.prototype.slice.call(document.querySelectorAll('[data-action="add"]'));
 
-  /* ---------- Senarai rekod Income & Expense (dari Google Sheet) ---------- */
-  var MAX_ROWS = 31;   // had rekod yang dipaparkan
-  var MONTH_NAMES = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai",
-                     "Ogos", "September", "Oktober", "November", "Disember"];
-  var MONTHS = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+  /* ---------- Income & Expense record lists (from Google Sheet) ---------- */
+  var MAX_ROWS = 31;   // maximum records displayed
+  var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+                     "August", "September", "October", "November", "December"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var nowDate = new Date();
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text != null) n.textContent = text;   // textContent: selamat daripada HTML dalam note
+    if (text != null) n.textContent = text;   // textContent: safe from HTML in notes
     return n;
   }
 
@@ -59,7 +59,7 @@
     return c ? c.title : String(key);
   }
 
-  // Satu halaman rekod (income atau expense): penapis, kad jumlah, senarai
+  // One records page (income or expense): filters, total card, list
   function createRecordsPage(type) {
     var SIGN = (type === "income") ? "+ " : "\u2212 ";
     var listEl = document.getElementById(type + "List");
@@ -72,7 +72,7 @@
     var loading = false;
     var reload = false;
 
-    // Lalai: bulan & tahun semasa
+    // Default: current month & year
     var filterMonth = String(nowDate.getMonth() + 1).padStart(2, "0");
     var filterYear = String(nowDate.getFullYear());
 
@@ -80,7 +80,7 @@
       if (totalEl) totalEl.textContent = (total == null) ? "\u2014" : fmtNum(total);
     }
 
-    // Pecahan ikut kategori: amount + peratus (hanya jika kad ada ruang untuknya)
+    // Breakdown by category: amount + percentage (only if the card has room for it)
     var bdEl = document.getElementById(type + "Breakdown");
 
     function setBreakdown(list) {
@@ -122,7 +122,7 @@
       var box = el("div", "panel");
       box.appendChild(el("p", null, msg));
       if (withRetry) {
-        var btn = el("button", "btn-retry", "Cuba lagi");
+        var btn = el("button", "btn-retry", "Retry");
         btn.type = "button";
         btn.setAttribute("data-retry", type);
         box.appendChild(btn);
@@ -130,18 +130,18 @@
       listEl.appendChild(box);
     }
 
-    // Pilihan bulan (tetap)
+    // Month options (fixed)
     function buildMonthOptions() {
       if (!monthSel) return;
       monthSel.textContent = "";
-      monthSel.appendChild(option("all", "Semua bulan"));
+      monthSel.appendChild(option("all", "All months"));
       MONTH_NAMES.forEach(function (name, i) {
         monthSel.appendChild(option(String(i + 1).padStart(2, "0"), name));
       });
       monthSel.value = filterMonth;
     }
 
-    // Pilihan tahun: tahun yang ada dalam data + tahun semasa
+    // Year options: years present in the data + current year
     function buildYearOptions() {
       if (!yearSel) return;
       var years = {};
@@ -153,7 +153,7 @@
       var list = Object.keys(years).sort().reverse();
 
       yearSel.textContent = "";
-      yearSel.appendChild(option("all", "Semua tahun"));
+      yearSel.appendChild(option("all", "All years"));
       list.forEach(function (y) { yearSel.appendChild(option(y, y)); });
 
       if (filterYear !== "all" && !years[filterYear]) filterYear = "all";
@@ -164,8 +164,8 @@
       var m = filterMonth !== "all" ? MONTH_NAMES[Number(filterMonth) - 1] : "";
       var y = filterYear !== "all" ? filterYear : "";
       if (m && y) return m + " " + y;
-      if (m) return "bulan " + m;
-      if (y) return "tahun " + y;
+      if (m) return m;
+      if (y) return y;
       return "";
     }
 
@@ -175,11 +175,11 @@
       if (!rows.length) {
         setTotal(0);
         setBreakdown([]);
-        renderState("Belum ada rekod " + type + ". Tekan Add Transaction untuk mula.");
+        renderState("No " + type + " records yet. Press Add Transaction to get started.");
         return;
       }
 
-      // Tapis ikut bulan & tahun yang dipilih
+      // Filter by selected month & year
       var filtered = rows.filter(function (r) {
         var d = String(r.date);
         if (filterYear !== "all" && d.slice(0, 4) !== filterYear) return false;
@@ -187,14 +187,14 @@
         return true;
       });
 
-      // Jumlah dikira daripada semua rekod yang sepadan dengan penapis
+      // Total is calculated from all records matching the filter
       var total = filtered.reduce(function (s, r) { return s + Number(r.amount || 0); }, 0);
       setTotal(total);
       setBreakdown(filtered);
 
       if (!filtered.length) {
         var label = periodLabel();
-        renderState("Tiada rekod " + type + (label ? " untuk " + label : "") + ".");
+        renderState("No " + type + " records" + (label ? " for " + label : "") + ".");
         return;
       }
 
@@ -209,7 +209,7 @@
 
       var head = el("div", "records-head");
       head.setAttribute("aria-hidden", "true");
-      ["Tarikh", "Kategori", "Note", "Amount"].forEach(function (t) {
+      ["Date", "Category", "Note", "Amount"].forEach(function (t) {
         head.appendChild(el("span", null, t));
       });
       listEl.appendChild(head);
@@ -232,21 +232,21 @@
 
       if (filtered.length > MAX_ROWS) {
         listEl.appendChild(el("p", "records-note",
-          "Menunjukkan " + MAX_ROWS + " rekod terbaru daripada " + filtered.length +
-          ". Pilih bulan tertentu untuk kecilkan senarai."));
+          "Showing the latest " + MAX_ROWS + " of " + filtered.length +
+          " records. Select a specific month to narrow the list."));
       }
     }
 
     function load() {
       if (!listEl) return;
       if (!SHEET_URL) {
-        renderState("URL Google Sheet belum diset dalam script.js.");
+        renderState("Google Sheet URL is not set in script.js.");
         return;
       }
       if (loading) { reload = true; return; }
 
       loading = true;
-      if (!loaded) renderState("Memuatkan rekod...");
+      if (!loaded) renderState("Loading records...");
 
       var url = SHEET_URL + (SHEET_URL.indexOf("?") === -1 ? "?" : "&") +
                 "action=list&t=" + Date.now();
@@ -255,15 +255,15 @@
         if (!res.ok) throw new Error("Server " + res.status);
         return res.json();
       }).then(function (out) {
-        if (!out || !out.ok) throw new Error((out && out.error) || "Ralat tidak diketahui");
+        if (!out || !out.ok) throw new Error((out && out.error) || "Unknown error");
         rows = out[type] || [];
         loaded = true;
         render();
       }).catch(function () {
         if (!loaded) {
-          renderState("Gagal memuatkan rekod " + type + ".", true);
+          renderState("Failed to load " + type + " records.", true);
         } else {
-          showToast("Gagal kemas kini senarai", true);
+          showToast("Failed to refresh the list", true);
         }
       }).then(function () {
         loading = false;
@@ -300,7 +300,7 @@
     expense: createRecordsPage("expense")
   };
 
-  /* ---------- Overview: jumlah ikut bulan & tahun ---------- */
+  /* ---------- Overview: totals by month & year ---------- */
   var overview = (function () {
     var monthSel = document.getElementById("overviewMonth");
     var yearSel = document.getElementById("overviewYear");
@@ -318,14 +318,14 @@
     var reload = false;
     var failCount = 0;
 
-    // Lalai: bulan & tahun semasa
+    // Default: current month & year
     var filterMonth = String(nowDate.getMonth() + 1).padStart(2, "0");
     var filterYear = String(nowDate.getFullYear());
 
     function buildMonths() {
       if (!monthSel) return;
       monthSel.textContent = "";
-      monthSel.appendChild(option("all", "Semua"));
+      monthSel.appendChild(option("all", "All"));
       MONTH_NAMES.forEach(function (name, i) {
         monthSel.appendChild(option(String(i + 1).padStart(2, "0"), name));
       });
@@ -341,7 +341,7 @@
         if (/^\d{4}$/.test(y)) years[y] = true;
       });
       yearSel.textContent = "";
-      yearSel.appendChild(option("all", "Semua"));
+      yearSel.appendChild(option("all", "All"));
       Object.keys(years).sort().reverse().forEach(function (y) {
         yearSel.appendChild(option(y, y));
       });
@@ -364,8 +364,8 @@
       var m = filterMonth !== "all" ? MONTH_NAMES[Number(filterMonth) - 1] : "";
       var y = filterYear !== "all" ? filterYear : "";
       if (m && y) return m + " " + y;
-      if (m) return "bulan " + m;
-      if (y) return "tahun " + y;
+      if (m) return m;
+      if (y) return y;
       return "";
     }
 
@@ -379,7 +379,7 @@
       }
     }
 
-    /* ----- Cash flow: kumpulan data ikut tempoh ----- */
+    /* ----- Cash flow: group data by period ----- */
     function buildBuckets(inc, exp) {
       var buckets = [];
       var map = {};
@@ -389,13 +389,13 @@
       }
 
       if (filterMonth !== "all" && filterYear !== "all") {
-        // Bulan tertentu -> ikut minggu (1-7, 8-14, 15-21, 22-28, 29+)
+        // Specific month -> by week (1-7, 8-14, 15-21, 22-28, 29+)
         var days = new Date(Number(filterYear), Number(filterMonth), 0).getDate();
         var weeks = Math.ceil(days / 7);
         for (var w = 0; w < weeks; w++) {
           var from = w * 7 + 1;
           var to = Math.min(from + 6, days);
-          add("w" + w, "M" + (w + 1), "Minggu " + (w + 1) + " (" + from + "\u2013" + to + ")");
+          add("w" + w, "W" + (w + 1), "Week " + (w + 1) + " (" + from + "\u2013" + to + ")");
         }
         var keyOf = function (d) {
           return "w" + Math.min(Math.floor((Number(d.slice(8, 10)) - 1) / 7), weeks - 1);
@@ -404,23 +404,23 @@
       }
 
       if (filterMonth === "all" && filterYear !== "all") {
-        // Setahun -> ikut bulan
+        // Whole year -> by month
         MONTHS.forEach(function (m, i) { add(String(i + 1).padStart(2, "0"), m, MONTH_NAMES[i] + " " + filterYear); });
         return fill(function (d) { return d.slice(5, 7); });
       }
 
       if (filterMonth !== "all") {
-        // Bulan tertentu, semua tahun -> ikut tahun
+        // Specific month, all years -> by year
         var ys = {};
         inc.concat(exp).forEach(function (r) { ys[String(r.date).slice(0, 4)] = true; });
         Object.keys(ys).sort().forEach(function (y) { add(y, y, MONTH_NAMES[Number(filterMonth) - 1] + " " + y); });
         return fill(function (d) { return d.slice(0, 4); });
       }
 
-      // Semua -> ikut tahun
+      // All -> by year
       var yrs = {};
       inc.concat(exp).forEach(function (r) { yrs[String(r.date).slice(0, 4)] = true; });
-      Object.keys(yrs).sort().forEach(function (y) { add(y, y, "Tahun " + y); });
+      Object.keys(yrs).sort().forEach(function (y) { add(y, y, "Year " + y); });
       return fill(function (d) { return d.slice(0, 4); });
 
       function fill(keyOf) {
@@ -437,7 +437,7 @@
     }
 
     function shortNum(n) {
-      if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 ? 1 : 0) + "j";
+      if (n >= 1000000) return (n / 1000000).toFixed(n % 1000000 ? 1 : 0) + "M";
       if (n >= 1000) return (n / 1000).toFixed(n % 1000 ? 1 : 0) + "k";
       return String(Math.round(n));
     }
@@ -459,7 +459,7 @@
     function drawChart() {
       if (!cfChart || !cfBuckets.length) return;
       var W = cfChart.clientWidth;
-      if (!W) return;                       // masih tersembunyi
+      if (!W) return;                       // still hidden
       var H = W < 420 ? 220 : 260;
       var padL = 40, padR = 6, padT = 10, padB = 26;
       var plotW = W - padL - padR;
@@ -471,7 +471,7 @@
 
       var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H });
 
-      // Garisan grid + label paksi Y
+      // Grid lines + Y-axis labels
       for (var g = 0; g <= 4; g++) {
         var val = top * g / 4;
         var y = padT + plotH - (plotH * g / 4);
@@ -502,12 +502,12 @@
         bar(b.inflow, "cf-bar--in", cx - barW - gap / 2);
         bar(b.outflow, "cf-bar--out", cx + gap / 2);
 
-        // Label paksi X (jarangkan kalau banyak)
+        // X-axis label (thin out if there are many)
         var lbl = svgEl("text", { x: cx, y: H - 8, "text-anchor": "middle", "class": "cf-axis" });
         lbl.textContent = b.label;
         col.appendChild(lbl);
 
-        // Kawasan sentuh/hover
+        // Touch/hover area
         col.appendChild(svgEl("rect", { x: cx - slot / 2, y: padT, width: slot, height: plotH + padB, "class": "cf-hit" }));
         svg.appendChild(col);
       });
@@ -558,7 +558,7 @@
       if (cfNet) {
         var net = totalInc - totalExp;
         cfNet.textContent = "";
-        cfNet.appendChild(document.createTextNode("Aliran bersih: "));
+        cfNet.appendChild(document.createTextNode("Net flow: "));
         var st = document.createElement("strong");
         st.textContent = (net < 0 ? "\u2212" : "+") + "RM " + fmtNum(Math.abs(net));
         cfNet.appendChild(st);
@@ -582,7 +582,7 @@
         if (cfCard && !cfCard.contains(ev.target)) hideTip();
       });
 
-      // Lukis semula bila saiz berubah (juga bila dashboard baru dipaparkan)
+      // Redraw when the size changes (also when the dashboard is first shown)
       var lastW = 0;
       if (window.ResizeObserver) {
         new ResizeObserver(function () {
@@ -594,7 +594,7 @@
       }
     }
 
-    /* ----- Donat income / expense (satu warna, jumlah di tengah) ----- */
+    /* ----- Income / expense donuts (single colour, total in the centre) ----- */
     var dn = {
       income:  { chart: document.getElementById("dnIncomeChart"),
                  total: document.getElementById("dnIncomeTotal"),
@@ -629,7 +629,7 @@
       drawDonut("expense", sum(exp));
     }
 
-    /* ----- 2 kad ringkasan di atas Overview ----- */
+    /* ----- Summary cards at the top of Overview ----- */
     function setStat(id, value, sub, signed) {
       var v = document.getElementById(id);
       var s = document.getElementById(id + "Sub");
@@ -641,9 +641,9 @@
     }
 
     function renderStats() {
-      // Semua kad: jumlah keseluruhan semua rekod (tiada penapis bulan / tahun)
+      // All cards: overall total of all records (no month / year filter)
       setStat("statBalance", sum(data.income) - sum(data.expense), "", true);
-      // Kad Simpanan diisi dalam renderAccounts (jumlah baki akaun jenis Simpanan)
+      // Savings card is filled in renderAccounts (total balance of Savings accounts)
     }
 
     function render() {
@@ -659,7 +659,7 @@
 
       if (!inc.length && !exp.length) {
         var label = periodLabel();
-        showPanel("Tiada rekod" + (label ? " untuk " + label : "") + ".");
+        showPanel("No records" + (label ? " for " + label : "") + ".");
       } else {
         showPanel(null);
       }
@@ -667,7 +667,7 @@
 
     function load() {
       if (!SHEET_URL) {
-        showPanel("URL Google Sheet belum diset dalam script.js.");
+        showPanel("Google Sheet URL is not set in script.js.");
         return;
       }
       if (loading) { reload = true; return; }
@@ -680,18 +680,18 @@
         if (!res.ok) throw new Error("Server " + res.status);
         return res.json();
       }).then(function (out) {
-        if (!out || !out.ok) throw new Error((out && out.error) || "Ralat tidak diketahui");
+        if (!out || !out.ok) throw new Error((out && out.error) || "Unknown error");
         data.income = out.income || [];
         data.expense = out.expense || [];
         loaded = true;
         failCount = 0;
-        // Ralat lukisan tidak boleh disalah anggap sebagai ralat rangkaian
+        // A drawing error must not be mistaken for a network error
         try { render(); } catch (err) {
           if (window.console) console.error("Overview render:", err);
         }
       }).catch(function () {
         failCount++;
-        // Rangkaian telefon sering tersangkut sekejap ketika refresh: cuba sekali lagi dulu
+        // Mobile networks often hiccup briefly on refresh: retry once first
         if (failCount < 2) {
           setTimeout(load, 1500);
           return;
@@ -699,9 +699,9 @@
         if (!loaded) {
           if (cfCard) cfCard.hidden = true;
           if (dnGrid) dnGrid.hidden = true;
-          showPanel("Gagal memuatkan data.");
+          showPanel("Failed to load data.");
         } else {
-          showToast("Gagal kemas kini overview", true);
+          showToast("Failed to refresh overview", true);
         }
       }).then(function () {
         loading = false;
@@ -728,24 +728,24 @@
     return { load: load };
   })();
 
-  /* ---------- Ingat halaman terakhir (kekal selepas refresh) ---------- */
+  /* ---------- Remember the last page (persists after refresh) ---------- */
   var STORE_KEY = "moneyTracker.page";
 
   function savePage(page) {
-    try { localStorage.setItem(STORE_KEY, page); } catch (e) { /* storan tidak tersedia */ }
+    try { localStorage.setItem(STORE_KEY, page); } catch (e) { /* storage unavailable */ }
   }
 
   function savedPage() {
     try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
   }
 
-  /* ---------- Satu halaman: semua bahagian dipaparkan serentak ---------- */
+  /* ---------- Single page: all sections are shown at once ---------- */
   function goTo(id) {
     var t = document.getElementById(id);
     if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---------- Kad di Overview yang boleh diklik -> buka halaman berkaitan ---------- */
+  /* ---------- Clickable Overview cards -> open the related page ---------- */
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
     function go() {
       goTo(el.getAttribute("data-goto"));
@@ -759,7 +759,7 @@
     });
   });
 
-  /* ---------- Toast & simpan ke Google Sheet ---------- */
+  /* ---------- Toast & save to Google Sheet ---------- */
   var toastEl = null;
   var toastTimer = null;
 
@@ -771,12 +771,12 @@
       toastEl.setAttribute("aria-live", "polite");
       document.body.appendChild(toastEl);
     }
-    // Modal <dialog> berada di "top layer", jadi toast mesti masuk dalam dialog bila ia terbuka
+    // A modal <dialog> sits in the "top layer", so the toast must go inside the dialog while it is open
     var host = (modal && modal.open) ? modal : document.body;
     if (toastEl.parentNode !== host) host.appendChild(toastEl);
     toastEl.textContent = msg;
     toastEl.classList.toggle("toast--error", !!isError);
-    // reflow supaya animasi main semula
+    // reflow so the animation replays
     toastEl.classList.remove("is-show");
     void toastEl.offsetWidth;
     toastEl.classList.add("is-show");
@@ -786,7 +786,7 @@
     }, 3200);
   }
 
-  // Content-Type text/plain supaya tiada preflight CORS (Apps Script tak sokong OPTIONS)
+  // Content-Type text/plain so there is no CORS preflight (Apps Script does not support OPTIONS)
   function saveToSheet(detail) {
     return fetch(SHEET_URL, {
       method: "POST",
@@ -796,7 +796,7 @@
       if (!res.ok) throw new Error("Server " + res.status);
       return res.json();
     }).then(function (out) {
-      if (!out || !out.ok) throw new Error((out && out.error) || "Ralat tidak diketahui");
+      if (!out || !out.ok) throw new Error((out && out.error) || "Unknown error");
       return out;
     });
   }
@@ -813,27 +813,27 @@
   var currentType = "income";
   var currentCategory = null;
 
-  // Tajuk, penerangan dan contoh note bagi setiap kategori
+  // Title, description and example note for each category
   var CATEGORIES = {
     income: {
-      "salary":       { title: "Salary",       hint: "Isi maklumat gaji.",                placeholder: "Contoh: Gaji bulan Oktober" },
-      "overtime":     { title: "Overtime",     hint: "Isi maklumat kerja lebih masa.",    placeholder: "Contoh: OT hujung minggu" },
-      "extra-income": { title: "Extra Income", hint: "Isi maklumat pendapatan tambahan.", placeholder: "Contoh: Jual barang terpakai" },
-      "balance":      { title: "Balance",      hint: "Isi maklumat baki sedia ada.",      placeholder: "Contoh: Baki bawa dari bulan lepas" },
-      "gig":          { title: "Gig / Rider",  hint: "Isi maklumat kerja gig / rider delivery.", placeholder: "Contoh: Pendapatan Grab minggu ini" }
+      "salary":       { title: "Salary",       hint: "Enter salary details.",                placeholder: "Example: October salary" },
+      "overtime":     { title: "Overtime",     hint: "Enter overtime details.",    placeholder: "Example: Weekend OT" },
+      "extra-income": { title: "Extra Income", hint: "Enter extra income details.", placeholder: "Example: Sold second-hand items" },
+      "balance":      { title: "Balance",      hint: "Enter existing balance details.",      placeholder: "Example: Balance carried over from last month" },
+      "gig":          { title: "Gig / Rider",  hint: "Enter gig / delivery rider details.", placeholder: "Example: Grab earnings this week" }
     },
     expense: {
-      "food-drink":    { title: "Food & Drink",  hint: "Isi maklumat makan & minum.",       placeholder: "Contoh: Makan tengah hari" },
-      "shopping":      { title: "Shopping",      hint: "Isi maklumat membeli-belah.",       placeholder: "Contoh: Baju raya" },
-      "home":          { title: "Home",          hint: "Isi maklumat perbelanjaan rumah.",  placeholder: "Contoh: Baiki paip sinki" },
-      "bill-fee":      { title: "Bill & Fee",    hint: "Isi maklumat bil & yuran.",         placeholder: "Contoh: Bil elektrik" },
-      "entertainment": { title: "Entertainment", hint: "Isi maklumat hiburan.",             placeholder: "Contoh: Tiket wayang" },
-      "loan":          { title: "Loan",          hint: "Isi maklumat bayaran pinjaman.",    placeholder: "Contoh: Ansuran kereta" },
-      "groceries":     { title: "Groceries",     hint: "Isi maklumat barang dapur.",        placeholder: "Contoh: Barang dapur mingguan" },
-      "transport":     { title: "Transport",     hint: "Isi maklumat pengangkutan.",        placeholder: "Contoh: Minyak kereta" },
-      "medical":       { title: "Medical",       hint: "Isi maklumat perubatan.",           placeholder: "Contoh: Ubat di farmasi" },
-      "other":         { title: "Other",         hint: "Isi maklumat perbelanjaan lain-lain.", placeholder: "Contoh: Hadiah untuk kawan" },
-      "savings":       { title: "Savings",       hint: "Isi maklumat simpanan.",            placeholder: "Contoh: Masuk akaun ASB" }
+      "food-drink":    { title: "Food & Drink",  hint: "Enter food & drink details.",       placeholder: "Example: Lunch" },
+      "shopping":      { title: "Shopping",      hint: "Enter shopping details.",       placeholder: "Example: Festive clothes" },
+      "home":          { title: "Home",          hint: "Enter household expense details.",  placeholder: "Example: Fix sink pipe" },
+      "bill-fee":      { title: "Bill & Fee",    hint: "Enter bill & fee details.",         placeholder: "Example: Electricity bill" },
+      "entertainment": { title: "Entertainment", hint: "Enter entertainment details.",             placeholder: "Example: Movie ticket" },
+      "loan":          { title: "Loan",          hint: "Enter loan payment details.",    placeholder: "Example: Car instalment" },
+      "groceries":     { title: "Groceries",     hint: "Enter groceries details.",        placeholder: "Example: Weekly groceries" },
+      "transport":     { title: "Transport",     hint: "Enter transport details.",        placeholder: "Example: Petrol" },
+      "medical":       { title: "Medical",       hint: "Enter medical details.",           placeholder: "Example: Medicine from the pharmacy" },
+      "other":         { title: "Other",         hint: "Enter other expense details.", placeholder: "Example: Gift for a friend" },
+      "savings":       { title: "Savings",       hint: "Enter savings details.",            placeholder: "Example: Deposit into ASB account" }
     }
   };
 
@@ -845,12 +845,12 @@
     if (formTitle) formTitle.textContent = info.title;
     if (formHint) formHint.textContent = info.hint;
     if (txForm) txForm.elements.note.placeholder = info.placeholder;
-    if (stepForm) stepForm.dataset.kind = type;   // warna borang ikut jenis
-    fillAccountSelect();                            // senarai akaun ikut jenis transaksi
+    if (stepForm) stepForm.dataset.kind = type;   // form colour follows the type
+    fillAccountSelect();                            // account list follows the transaction type
     return true;
   }
 
-  // Tukar antara langkah "type", "income"/"expense" (kategori) dan "form" (borang)
+  // Switch between the "type", "income"/"expense" (category) and "form" steps
   function showStep(name) {
     if (!stepType || !stepIncome) return;
     stepType.hidden = (name !== "type");
@@ -859,7 +859,7 @@
     if (stepForm) stepForm.hidden = (name !== "form");
   }
 
-  // Tarikh hari ini (zon masa tempatan) dalam format YYYY-MM-DD
+  // Today's date (local time zone) in YYYY-MM-DD format
   function todayISO() {
     var d = new Date();
     var m = String(d.getMonth() + 1).padStart(2, "0");
@@ -900,8 +900,8 @@
     }
   }
 
-  // Tutup modal dan beritahu halaman apa yang dipilih
-  // (borang transaksi boleh disambungkan pada event "transaction-select")
+  // Close the modal and tell the page what was chosen
+  // (the transaction form can hook into the "transaction-select" event)
   function pick(type, category) {
     closeModal();
     document.dispatchEvent(new CustomEvent("transaction-select", {
@@ -910,12 +910,12 @@
   }
 
   if (modal) {
-    // Buang kunci skrol bila modal ditutup (termasuk dengan Escape)
+    // Remove the scroll lock when the modal closes (including via Escape)
     modal.addEventListener("close", function () {
       document.documentElement.classList.remove("modal-open");
     });
 
-    // Tekan di luar kotak modal (pada latar gelap) untuk tutup
+    // Click outside the modal box (on the dark backdrop) to close
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeModal();
     });
@@ -924,7 +924,7 @@
       b.addEventListener("click", closeModal);
     });
 
-    // Langkah 1: pilih Income atau Expense -> pilih kategori
+    // Step 1: choose Income or Expense -> choose a category
     Array.prototype.forEach.call(modal.querySelectorAll("[data-type]"), function (b) {
       b.addEventListener("click", function () {
         var isIncome = (b.dataset.type === "income");
@@ -933,14 +933,14 @@
       });
     });
 
-    // Langkah 2: kategori Income / Expense
+    // Step 2: Income / Expense category
     Array.prototype.forEach.call(modal.querySelectorAll("[data-category]"), function (b) {
       b.addEventListener("click", function () {
         if (setCategory(b.dataset.kind || "income", b.dataset.category)) {
           resetForm();
           showStep("form");
-          // Desktop: terus fokus pada Amount. Telefon: jangan fokus automatik
-          // supaya date picker / papan kekunci tidak terbuka sendiri.
+          // Desktop: focus Amount straight away. Phone: don't auto-focus
+          // so the date picker / keyboard doesn't open by itself.
           if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
             focusFirst(stepForm, "#txAmount");
           }
@@ -950,7 +950,7 @@
       });
     });
 
-    // Butang kembali dari borang ke senarai kategori
+    // Back button from the form to the category list
     Array.prototype.forEach.call(modal.querySelectorAll("[data-back-form]"), function (b) {
       b.addEventListener("click", function () {
         showStep(currentType);
@@ -959,11 +959,11 @@
       });
     });
 
-    // Hantar borang (semua kategori income & expense) -> simpan ke Google Sheet
+    // Submit the form (all income & expense categories) -> save to Google Sheet
     if (txForm) {
       var submitBtn = txForm.querySelector(".btn-submit");
       submitBtn.addEventListener("click", function () {
-        if (!apList.length) showToast("Tambah akaun dahulu di Akaun & Platform", true);
+        if (!apList.length) showToast("Add an account first under Accounts & Platforms", true);
       });
 
       txForm.addEventListener("submit", function (e) {
@@ -974,7 +974,7 @@
         var amount = parseFloat(f.amount.value);
         if (!currentCategory || !f.date.value || !(amount > 0)) return;
         if (!f.account || !f.account.value) {
-          showToast("Sila pilih akaun", true);
+          showToast("Please select an account", true);
           return;
         }
 
@@ -988,7 +988,7 @@
         };
 
         if (!SHEET_URL) {
-          showToast("URL Google Sheet belum diset dalam script.js", true);
+          showToast("Google Sheet URL is not set in script.js", true);
           return;
         }
 
@@ -996,14 +996,14 @@
         saveToSheet(detail).then(function () {
           setBusy(false);
           closeModal();
-          showToast("Transaksi disimpan");
+          showToast("Transaction saved");
           document.dispatchEvent(new CustomEvent("transaction-save", { detail: detail }));
           if (recordPages[detail.type]) recordPages[detail.type].load();
           overview.load();
           loadAccounts();
         }).catch(function (err) {
           setBusy(false);
-          showToast("Gagal simpan: " + (err && err.message ? err.message : "cuba lagi"), true);
+          showToast("Failed to save: " + (err && err.message ? err.message : "try again"), true);
         });
       });
 
@@ -1011,12 +1011,12 @@
         txForm.dataset.busy = on ? "1" : "0";
         if (submitBtn) {
           submitBtn.disabled = on;
-          submitBtn.textContent = on ? "Menyimpan..." : "Simpan";
+          submitBtn.textContent = on ? "Saving..." : "Save";
         }
       }
     }
 
-    // Butang kembali
+    // Back button
     Array.prototype.forEach.call(modal.querySelectorAll("[data-back]"), function (b) {
       b.addEventListener("click", function () {
         showStep("type");
@@ -1025,14 +1025,14 @@
     });
   }
 
-  // Butang Add Transaction: tutup menu telefon, kemudian buka modal
+  // Add Transaction button: close the mobile menu, then open the modal
   addButtons.forEach(function (b) {
     b.addEventListener("click", function () {
       openModal();
     });
   });
 
-  /* ---------- Akaun & Platform ---------- */
+  /* ---------- Accounts & Platforms ---------- */
   var apGrid = document.getElementById("apGrid");
   var apAddBtn = document.getElementById("apAdd");
   var apModal = document.getElementById("apModal");
@@ -1040,9 +1040,9 @@
   var apErr = document.getElementById("apErr");
   var apMenu = document.getElementById("apMenu");
   var apList = [], apIncome = [], apExpense = [], apTransfer = [];
-  var apOpenMenu = null;   // diisi di bawah: buka menu Edit / Padam untuk satu kad
+  var apOpenMenu = null;   // assigned below: opens the Edit / Delete menu for one card
 
-  // Jumlah satu akaun/platform = income - expense yang dikaitkan dengannya
+  // Total of one account/platform = income - expense linked to it
   function apTotal(id) {
     var s = 0;
     apIncome.forEach(function (r) { if (r.account === id) s += Number(r.amount || 0); });
@@ -1054,15 +1054,15 @@
     return s;
   }
 
-  // Pilihan akaun dalam borang transaksi (income & expense):
-  // semua akaun / platform yang ditambah di "Akaun & Platform" akan keluar di sini.
+  // Account options in the transaction form (income & expense):
+  // every account / platform added under "Accounts & Platforms" appears here.
   function fillAccountSelect() {
     var sel = document.getElementById("txAccount");
     var field = document.getElementById("txAccountField");
     if (!sel || !field) return;
     var keep = sel.value;
     sel.textContent = "";
-    sel.appendChild(option("", apList.length ? "Pilih akaun" : "Belum ada akaun - tambah dahulu"));
+    sel.appendChild(option("", apList.length ? "Select account" : "No accounts yet - add one first"));
     apList.forEach(function (a) {
       sel.appendChild(option(a.id, apCleanName(a.name) + " (" + apKindLabel(a) + ")"));
     });
@@ -1071,7 +1071,7 @@
   }
 
   function apKind(a) { return a.kind === "simpanan" ? "simpanan" : "akaun"; }
-  function apKindLabel(a) { return apKind(a) === "simpanan" ? "Simpanan" : "Biasa"; }
+  function apKindLabel(a) { return apKind(a) === "simpanan" ? "Savings" : "Regular"; }
 
   function apCleanName(n) { return String(n == null ? "" : n).replace(/^'(?=[=+\-@])/, ""); }
   function apValidLogo(s) { return /^data:image\/(png|jpeg|webp);base64,/.test(String(s || "")); }
@@ -1085,19 +1085,19 @@
     apList = list;
     fillAccountSelect();
     Array.prototype.forEach.call(apGrid.querySelectorAll(".ap-group"), function (n) { n.remove(); });
-    // Dua kumpulan berasingan: akaun biasa dan akaun simpanan, setiap satu dengan tajuk sendiri
+    // Two separate groups: regular and savings accounts, each with its own heading
     var groups = {};
     ["akaun", "simpanan"].forEach(function (k) {
       var items = list.filter(function (a) { return apKind(a) === k; });
       if (!items.length) return;
       var group = el("div", "ap-group");
-      var head = el("h3", "ap-group-head", k === "simpanan" ? "Akaun Simpanan" : "Akaun Biasa");
+      var head = el("h3", "ap-group-head", k === "simpanan" ? "Savings Accounts" : "Regular Accounts");
       group.appendChild(head);
       groups[k] = el("div", "ap-group-list");
       group.appendChild(groups[k]);
       apGrid.insertBefore(group, apAddBtn);
     });
-    // Kad Baki Semasa = jumlah akaun Biasa; kad Simpanan = jumlah akaun Simpanan
+    // Current Balance card = total of Regular accounts; Savings card = total of Savings accounts
     [["statCurrent", "akaun"], ["statSave", "simpanan"]].forEach(function (c) {
       var box = document.getElementById(c[0]);
       if (!box) return;
@@ -1110,7 +1110,7 @@
       var name = String(a.name == null ? "" : a.name).replace(/^'(?=[=+\-@])/, "");
       var card = el("button", "ap-card ap-card--" + kind);
       card.type = "button";
-      card.setAttribute("aria-label", "Pilihan untuk " + name);
+      card.setAttribute("aria-label", "Options for " + name);
       card.addEventListener("click", function () { openAccHistory(a); });
       card.style.animationDelay = Math.min(i, 12) * 40 + "ms";
       var badge = el("span", "ap-badge", null);
@@ -1135,15 +1135,15 @@
     });
   }
 
-  /* ---------- Rekod terkini (income + expense, maksimum 50) ---------- */
+  /* ---------- Recent records (income + expense, maximum 50) ---------- */
   var HIST_MAX = 50;
   var histList = document.getElementById("histList");
   var histMonthSel = document.getElementById("histMonth");
   var histYearSel = document.getElementById("histYear");
-  var histMonth = "all", histYear = "all";   // lalai: semua (tiada penapis)
+  var histMonth = "all", histYear = "all";   // default: all (no filter)
 
   if (histMonthSel) {
-    histMonthSel.appendChild(option("all", "Semua bulan"));
+    histMonthSel.appendChild(option("all", "All months"));
     MONTH_NAMES.forEach(function (name, i) {
       histMonthSel.appendChild(option(String(i + 1).padStart(2, "0"), name));
     });
@@ -1153,7 +1153,7 @@
     histYearSel.addEventListener("change", function () { histYear = histYearSel.value; renderHistory(); });
   }
 
-  // Pilihan tahun: tahun yang ada dalam data sahaja
+  // Year options: only years present in the data
   function buildHistYears(all) {
     if (!histYearSel) return;
     var years = {};
@@ -1163,12 +1163,12 @@
     });
     if (histYear !== "all" && !years[histYear]) histYear = "all";
     histYearSel.textContent = "";
-    histYearSel.appendChild(option("all", "Semua tahun"));
+    histYearSel.appendChild(option("all", "All years"));
     Object.keys(years).sort().reverse().forEach(function (y) { histYearSel.appendChild(option(y, y)); });
     histYearSel.value = histYear;
   }
 
-  /* ---------- Perbelanjaan ikut kategori (bar peratus), ikut penapis bulan & tahun ---------- */
+  /* ---------- Spending by category (percentage bars), following the month & year filter ---------- */
   function renderSpending() {
     var section = document.getElementById("spending");
     if (!section) return;
@@ -1184,7 +1184,7 @@
     section.hidden = !apExpense.length;
     var m = histMonth !== "all" ? MONTH_NAMES[Number(histMonth) - 1] : "";
     var y = histYear !== "all" ? histYear : "";
-    document.getElementById("spendPeriod").textContent = (m + " " + y).trim() || "Semua rekod";
+    document.getElementById("spendPeriod").textContent = (m + " " + y).trim() || "All records";
     document.getElementById("spendTotal").textContent = fmtMoney(total);
     var list = document.getElementById("spendList");
     list.textContent = "";
@@ -1201,7 +1201,7 @@
       item.appendChild(bar);
       list.appendChild(item);
     });
-    if (!list.children.length) list.appendChild(el("li", "bd-item", "Tiada perbelanjaan."));
+    if (!list.children.length) list.appendChild(el("li", "bd-item", "No spending."));
   }
 
   function renderHistory() {
@@ -1216,12 +1216,12 @@
 
     if (!all.length) {
       var box = el("div", "panel");
-      box.appendChild(el("p", null, "Belum ada rekod. Tekan butang + untuk mula."));
+      box.appendChild(el("p", null, "No records yet. Press the + button to get started."));
       histList.appendChild(box);
       return;
     }
 
-    // Tapis ikut bulan & tahun yang dipilih
+    // Filter by selected month & year
     buildHistYears(all);
     all = all.filter(function (it) {
       var d = String(it.r.date);
@@ -1234,12 +1234,12 @@
       var box2 = el("div", "panel");
       var m = histMonth !== "all" ? MONTH_NAMES[Number(histMonth) - 1] : "";
       var label = m && histYear !== "all" ? m + " " + histYear : (m || (histYear !== "all" ? histYear : ""));
-      box2.appendChild(el("p", null, "Tiada rekod" + (label ? " untuk " + label : "") + "."));
+      box2.appendChild(el("p", null, "No records" + (label ? " for " + label : "") + "."));
       histList.appendChild(box2);
       return;
     }
 
-    // Terkini dahulu: ikut tarikh transaksi, kemudian masa rekod dibuat
+    // Latest first: by transaction date, then by the time the record was created
     all.sort(function (a, b) {
       var da = String(a.r.date), db = String(b.r.date);
       if (da !== db) return da < db ? 1 : -1;
@@ -1252,7 +1252,7 @@
 
     var head = el("div", "records-head");
     head.setAttribute("aria-hidden", "true");
-    ["Tarikh", "Kategori", "Note", "Amount"].forEach(function (t) {
+    ["Date", "Category", "Note", "Amount"].forEach(function (t) {
       head.appendChild(el("span", null, t));
     });
     histList.appendChild(head);
@@ -1285,11 +1285,11 @@
 
     if (all.length > HIST_MAX) {
       histList.appendChild(el("p", "records-note",
-        "Menunjukkan " + HIST_MAX + " rekod terkini daripada " + all.length + "."));
+        "Showing the latest " + HIST_MAX + " of " + all.length + " records."));
     }
   }
 
-  /* ---------- Rekod transaksi bagi satu akaun / platform ---------- */
+  /* ---------- Transaction records for one account / platform ---------- */
   var apHist = document.getElementById("apHist");
   var apHistCur = null;
 
@@ -1314,13 +1314,13 @@
     });
 
     document.getElementById("apHistSub").textContent =
-      "Akaun " + apKindLabel(acc) + " \u00b7 " +
-      (all.length > ACC_HIST_MAX ? ACC_HIST_MAX + " rekod terkini" : all.length + " rekod");
+      apKindLabel(acc) + " account \u00b7 " +
+      (all.length > ACC_HIST_MAX ? ACC_HIST_MAX + " latest records" : all.length + (all.length === 1 ? " record" : " records"));
 
     var total = apTotal(acc.id);
     var totalEl = document.getElementById("apHistTotal");
     totalEl.textContent = "";
-    totalEl.appendChild(el("span", null, "Baki"));
+    totalEl.appendChild(el("span", null, "Balance"));
     totalEl.appendChild(el("strong", total < 0 ? "is-neg" : "",
       (total < 0 ? "\u2212" : "") + "RM " + fmtNum(Math.abs(total))));
 
@@ -1328,7 +1328,7 @@
     box.textContent = "";
     if (!all.length) {
       var p = el("div", "panel");
-      p.appendChild(el("p", null, "Belum ada transaksi untuk akaun ini."));
+      p.appendChild(el("p", null, "No transactions for this account yet."));
       box.appendChild(p);
     } else {
       var list = el("div", "records");
@@ -1338,7 +1338,7 @@
         item.style.setProperty("--i", Math.min(i, 12));
         var incoming = (it.type === "income") || (it.type === "transfer" && r.to === acc.id);
         var catTxt = it.type === "transfer"
-          ? (incoming ? "Transfer masuk dari " + (nameOf[r.from] || "?") : "Transfer keluar ke " + (nameOf[r.to] || "?"))
+          ? (incoming ? "Transfer in from " + (nameOf[r.from] || "?") : "Transfer out to " + (nameOf[r.to] || "?"))
           : catLabel(it.type, r.category);
         item.appendChild(el("span", "record-date", fmtDate(r.date)));
         item.appendChild(el("span", "record-cat", catTxt));
@@ -1350,7 +1350,7 @@
       box.appendChild(list);
       if (all.length > ACC_HIST_MAX) {
         box.appendChild(el("p", "records-note",
-          "Menunjukkan " + ACC_HIST_MAX + " rekod terkini daripada " + all.length + "."));
+          "Showing the latest " + ACC_HIST_MAX + " of " + all.length + " records."));
       }
     }
     apHist.querySelector(".modal-body").scrollTop = 0;
@@ -1389,11 +1389,11 @@
         renderHistory();
       })
       .catch(function () {
-        // kad Tambah kekal; rekod terkini tunjuk mesej jika belum pernah dimuatkan
+        // the Add card stays; recent records show a message if never loaded
         if (histList && !histList.querySelector(".records")) {
           histList.textContent = "";
           var box = el("div", "panel");
-          box.appendChild(el("p", null, "Gagal memuatkan rekod."));
+          box.appendChild(el("p", null, "Failed to load records."));
           histList.appendChild(box);
         }
       });
@@ -1422,7 +1422,7 @@
       apLogoClear.hidden = !src;
     }
 
-    // Kecilkan logo (muat dalam petak, kekalkan nisbah) supaya muat dalam satu sel Google Sheet
+    // Shrink the logo (fit in a square, keep the ratio) so it fits in a single Google Sheet cell
     function shrink(img) {
       if (!img.width || !img.height) return "";
       var sizes = [96, 72, 56];
@@ -1444,17 +1444,17 @@
       var file = apLogo.files && apLogo.files[0];
       apLogo.value = "";
       if (!file) return;
-      if (!/^image\//.test(file.type)) { apShowErr("Pilih fail gambar."); return; }
+      if (!/^image\//.test(file.type)) { apShowErr("Please choose an image file."); return; }
       var reader = new FileReader();
       reader.onload = function () {
         var img = new Image();
         img.onload = function () {
           var out = shrink(img);
-          if (!out) { apShowErr("Gambar ini tidak boleh digunakan, cuba yang lain."); return; }
+          if (!out) { apShowErr("This image can't be used, please try another."); return; }
           apErr.hidden = true;
           setPreview(out);
         };
-        img.onerror = function () { apShowErr("Gambar tidak dapat dibaca."); };
+        img.onerror = function () { apShowErr("The image could not be read."); };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
@@ -1471,9 +1471,9 @@
         apForm.elements.kind.value = apKind(acc);
       }
       setPreview(acc && apValidLogo(acc.logo) ? acc.logo : "");
-      document.getElementById("apModalTitle").textContent = acc ? "Edit" : "Tambah";
-      document.getElementById("apModalSub").textContent = acc ? "Kemas kini maklumat." : "Akaun baharu.";
-      apSubmit.textContent = acc ? "Simpan perubahan" : "Simpan";
+      document.getElementById("apModalTitle").textContent = acc ? "Edit" : "Add";
+      document.getElementById("apModalSub").textContent = acc ? "Update details." : "New account.";
+      apSubmit.textContent = acc ? "Save changes" : "Save";
       apErr.hidden = true;
       apOpenDlg(apModal);
       if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) apForm.elements.name.focus();
@@ -1497,23 +1497,23 @@
       var name = f.name.value.trim();
       if (!name) return;
       apSubmit.disabled = true;
-      apSubmit.textContent = "Menyimpan...";
+      apSubmit.textContent = "Saving...";
       var payload = { type: "account", kind: f.kind.value, name: name, logo: apLogoData };
       if (apEditId) { payload.action = "update"; payload.id = apEditId; }
       saveToSheet(payload).then(function () {
         apClose();
-        showToast(apEditId ? "Dikemas kini" : "Disimpan");
+        showToast(apEditId ? "Updated" : "Saved");
         loadAccounts();
       }).catch(function (err) {
-        apErr.textContent = "Gagal simpan: " + (err && err.message ? err.message : "cuba lagi");
+        apErr.textContent = "Failed to save: " + (err && err.message ? err.message : "try again");
         apErr.hidden = false;
       }).then(function () {
         apSubmit.disabled = false;
-        apSubmit.textContent = apEditId ? "Simpan perubahan" : "Simpan";
+        apSubmit.textContent = apEditId ? "Save changes" : "Save";
       });
     });
 
-    // Tekan kad -> pilihan Edit / Padam
+    // Click a card -> Edit / Delete options
     if (apMenu) {
       var mChoices = document.getElementById("apMenuChoices");
       var mConfirm = document.getElementById("apMenuConfirm");
@@ -1528,7 +1528,7 @@
       apOpenMenu = function (acc) {
         mCur = acc;
         document.getElementById("apMenuTitle").textContent = apCleanName(acc.name);
-        document.getElementById("apMenuSub").textContent = "Akaun " + apKindLabel(acc);
+        document.getElementById("apMenuSub").textContent = apKindLabel(acc) + " account";
         mChoices.hidden = false;
         mConfirm.hidden = true;
         mErr.hidden = true;
@@ -1551,7 +1551,7 @@
           openForm(acc);
         } else if (act === "delete") {
           document.getElementById("apMenuText").textContent =
-            "Padam \u201C" + apCleanName(mCur.name) + "\u201D? Tindakan ini tidak boleh dibatalkan.";
+            "Delete \u201C" + apCleanName(mCur.name) + "\u201D? This action cannot be undone.";
           mChoices.hidden = true;
           mConfirm.hidden = false;
         } else if (act === "cancel") {
@@ -1562,10 +1562,10 @@
           mErr.hidden = true;
           saveToSheet({ type: "account", action: "delete", id: mCur.id }).then(function () {
             closeMenu();
-            showToast("Dipadam");
+            showToast("Deleted");
             loadAccounts();
           }).catch(function (err) {
-            mErr.textContent = "Gagal padam: " + (err && err.message ? err.message : "cuba lagi");
+            mErr.textContent = "Failed to delete: " + (err && err.message ? err.message : "try again");
             mErr.hidden = false;
           }).then(function () { b.disabled = false; });
         }
@@ -1573,7 +1573,7 @@
     }
   }
 
-  /* ---------- Transfer antara akaun / platform ---------- */
+  /* ---------- Transfer between accounts / platforms ---------- */
   (function () {
     var dlg = document.getElementById("trModal");
     var form = document.getElementById("trForm");
@@ -1588,7 +1588,7 @@
     function fillSelects() {
       [selFrom, selTo].forEach(function (sel) {
         sel.textContent = "";
-        sel.appendChild(option("", sel === selFrom ? "Pilih akaun asal" : "Pilih akaun destinasi"));
+        sel.appendChild(option("", sel === selFrom ? "Select source account" : "Select destination account"));
         apList.forEach(function (a) {
           var total = apTotal(a.id);
           var kind = apKindLabel(a);
@@ -1598,7 +1598,7 @@
       });
     }
 
-    // Akaun yang sama tidak boleh dipilih di kedua-dua belah
+    // The same account can't be chosen on both sides
     function syncOptions() {
       Array.prototype.forEach.call(selFrom.options, function (o) { o.disabled = !!o.value && o.value === selTo.value; });
       Array.prototype.forEach.call(selTo.options, function (o) { o.disabled = !!o.value && o.value === selFrom.value; });
@@ -1606,7 +1606,7 @@
 
     function open() {
       if (apList.length < 2) {
-        showToast("Perlu sekurang-kurangnya 2 akaun / platform untuk transfer", true);
+        showToast("You need at least 2 accounts / platforms to transfer", true);
         return;
       }
       fillSelects();
@@ -1642,14 +1642,14 @@
 
       var f = form.elements;
       var amount = parseFloat(f.amount.value);
-      if (!f.from.value || !f.to.value) { showErr("Sila pilih kedua-dua akaun."); return; }
-      if (f.from.value === f.to.value) { showErr("Akaun asal dan destinasi mesti berbeza."); return; }
+      if (!f.from.value || !f.to.value) { showErr("Please select both accounts."); return; }
+      if (f.from.value === f.to.value) { showErr("Source and destination accounts must be different."); return; }
       if (!(amount > 0) || !f.date.value) return;
-      if (!SHEET_URL) { showErr("URL Google Sheet belum diset dalam script.js"); return; }
+      if (!SHEET_URL) { showErr("Google Sheet URL is not set in script.js"); return; }
 
       form.dataset.busy = "1";
       submit.disabled = true;
-      submit.textContent = "Memindahkan...";
+      submit.textContent = "Transferring...";
       saveToSheet({
         type: "transfer",
         date: f.date.value,
@@ -1659,10 +1659,10 @@
         note: f.note.value.trim()
       }).then(function () {
         close();
-        showToast("Transfer berjaya");
+        showToast("Transfer successful");
         loadAccounts();
       }).catch(function (err) {
-        showErr("Gagal transfer: " + (err && err.message ? err.message : "cuba lagi"));
+        showErr("Failed to transfer: " + (err && err.message ? err.message : "try again"));
       }).then(function () {
         form.dataset.busy = "0";
         submit.disabled = false;
@@ -1671,7 +1671,7 @@
     });
   })();
 
-  /* ---------- Mula ---------- */
+  /* ---------- Start ---------- */
   document.title = "Money Tracker";
   overview.load();
   loadAccounts();
