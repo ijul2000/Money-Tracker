@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,90 +37,90 @@
 <main>
   <div class="stat-grid" id="statGrid">
       <article class="stat stat--current">
-        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Baki Semasa</span></div>
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Current Balance</span></div>
         <p class="stat-val"><small>RM</small> <span id="statCurrent">&mdash;</span></p>
         <p class="stat-sub" id="statCurrentSub"></p>
       </article>
       <article class="stat stat--save">
-        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span><span class="stat-label">Simpanan</span></div>
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 6 0 0 1 14 0c0 2-1 3.5-2.5 4.5V19h-3v-1.5h-3V19h-3v-3.5C6 14.500 5 13 5 11z"/><path d="M19 10h2M10 8h3"/></svg></span><span class="stat-label">Savings</span></div>
         <p class="stat-val"><small>RM</small> <span id="statSave">&mdash;</span></p>
         <p class="stat-sub" id="statSaveSub"></p>
       </article>
       <article class="stat stat--balance">
-        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Baki Keseluruhan</span></div>
+        <div class="stat-top"><span class="stat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span><span class="stat-label">Total Balance</span></div>
         <p class="stat-val"><small>RM</small> <span id="statBalance">&mdash;</span></p>
         <p class="stat-sub" id="statBalanceSub"></p>
       </article>
     </div>
 
   <section class="ap" id="accounts" aria-labelledby="apTitle">
-    <h2 id="apTitle">Akaun &amp; Platform</h2>
+    <h2 id="apTitle">Accounts &amp; Platforms</h2>
     <div class="ap-grid" id="apGrid">
       <button class="ap-add" type="button" id="apAdd">
         <span class="ap-plus" aria-hidden="true">+</span>
-        <span>Tambah</span>
+        <span>Add</span>
       </button>
     </div>
   </section>
 
   <section class="spend" id="spending" aria-labelledby="spendTitle">
-    <h2 id="spendTitle">Perbelanjaan</h2>
+    <h2 id="spendTitle">Spending</h2>
     <div class="card card--expense">
       <p class="spend-head"><span id="spendPeriod"></span><strong id="spendTotal"></strong></p>
-      <ul class="breakdown" id="spendList"><li class="bd-item">Memuatkan...</li></ul>
+      <ul class="breakdown" id="spendList"><li class="bd-item">Loading...</li></ul>
     </div>
   </section>
 
   <section class="hist" id="history" aria-labelledby="histTitle">
     <div class="section-head section-head--bar">
-      <h2 id="histTitle">Rekod Terkini</h2>
+      <h2 id="histTitle">Recent Records</h2>
       <div class="filters">
-        <label class="select-wrap"><select id="histMonth" aria-label="Tapis bulan"></select></label>
-        <label class="select-wrap"><select id="histYear" aria-label="Tapis tahun"><option value="all">Semua tahun</option></select></label>
+        <label class="select-wrap"><select id="histMonth" aria-label="Filter by month"></select></label>
+        <label class="select-wrap"><select id="histYear" aria-label="Filter by year"><option value="all">All years</option></select></label>
       </div>
     </div>
-    <div id="histList"><div class="panel"><p>Memuatkan rekod...</p></div></div>
+    <div id="histList"><div class="panel"><p>Loading records...</p></div></div>
   </section>
 </main>
 
-<!-- MODAL: pilih jenis transaksi -->
+<!-- MODAL: choose transaction type -->
 <dialog class="modal" id="addModal" aria-labelledby="addModalTitle">
   <div class="modal-body">
 
-    <!-- Langkah 1: pilih jenis transaksi -->
+    <!-- Step 1: choose transaction type -->
     <div class="modal-step" id="stepType">
       <div class="modal-head">
         <div class="grow">
           <h2 id="addModalTitle">Add Transaction</h2>
-          <p>Pilih jenis transaksi.</p>
+          <p>Choose a transaction type.</p>
         </div>
-        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="choices">
         <button class="choice choice--income" type="button" data-type="income">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></span>
           <span class="choice-title">Income</span>
-          <span class="choice-desc">Wang masuk</span>
+          <span class="choice-desc">Money in</span>
         </button>
 
         <button class="choice choice--expense" type="button" data-type="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></span>
           <span class="choice-title">Expense</span>
-          <span class="choice-desc">Wang keluar</span>
+          <span class="choice-desc">Money out</span>
         </button>
       </div>
     </div>
 
-    <!-- Langkah 2: kategori Income -->
+    <!-- Step 2: Income categories -->
     <div class="modal-step modal-step--sub" id="stepIncome" hidden>
       <div class="modal-head">
-        <button class="modal-back" type="button" data-back aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="modal-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <div class="grow">
           <h2>Income</h2>
-          <p>Pilih kategori income.</p>
+          <p>Choose an income category.</p>
         </div>
-        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="choices choices--list">
@@ -128,42 +128,42 @@
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Salary</span>
-            <span class="choice-desc">Gaji</span>
+            <span class="choice-desc">Monthly pay</span>
           </span>
         </button>
         <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="overtime">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Overtime</span>
-            <span class="choice-desc">Kerja lebih masa</span>
+            <span class="choice-desc">Extra hours worked</span>
           </span>
         </button>
         <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="extra-income">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Extra Income</span>
-            <span class="choice-desc">Pendapatan tambahan</span>
+            <span class="choice-desc">Additional earnings</span>
           </span>
         </button>
         <button class="choice choice--income choice--row" type="button" data-kind="income" data-category="balance">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Balance</span>
-            <span class="choice-desc">Baki sedia ada</span>
+            <span class="choice-desc">Existing balance</span>
           </span>
         </button>
       </div>
     </div>
 
-    <!-- Langkah 2: kategori Expense -->
+    <!-- Step 2: Expense categories -->
     <div class="modal-step modal-step--sub" id="stepExpense" hidden>
       <div class="modal-head">
-        <button class="modal-back" type="button" data-back aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="modal-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <div class="grow">
           <h2>Expense</h2>
-          <p>Pilih kategori expense.</p>
+          <p>Choose an expense category.</p>
         </div>
-        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="choices choices--list">
@@ -171,89 +171,89 @@
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Food &amp; Drink</span>
-            <span class="choice-desc">Makan &amp; minum</span>
+            <span class="choice-desc">Meals &amp; drinks</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="shopping" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Shopping</span>
-            <span class="choice-desc">Membeli-belah</span>
+            <span class="choice-desc">Purchases</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="home" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Home</span>
-            <span class="choice-desc">Rumah</span>
+            <span class="choice-desc">Household</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="bill-fee" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Bill &amp; Fee</span>
-            <span class="choice-desc">Bil &amp; yuran</span>
+            <span class="choice-desc">Bills &amp; charges</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="entertainment" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Entertainment</span>
-            <span class="choice-desc">Hiburan</span>
+            <span class="choice-desc">Leisure</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="loan" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Loan</span>
-            <span class="choice-desc">Pinjaman</span>
+            <span class="choice-desc">Loan repayments</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="groceries" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-1L19 8H6"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Groceries</span>
-            <span class="choice-desc">Barang dapur</span>
+            <span class="choice-desc">Kitchen essentials</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="transport" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/><path d="M5 12h14"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Transport</span>
-            <span class="choice-desc">Pengangkutan</span>
+            <span class="choice-desc">Getting around</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="medical" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Medical</span>
-            <span class="choice-desc">Perubatan</span>
+            <span class="choice-desc">Healthcare</span>
           </span>
         </button>
         <button class="choice choice--expense choice--row" type="button" data-category="other" data-kind="expense">
           <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg></span>
           <span class="choice-text">
             <span class="choice-title">Other</span>
-            <span class="choice-desc">Lain-lain</span>
+            <span class="choice-desc">Miscellaneous</span>
           </span>
         </button>
       </div>
     </div>
 
-    <!-- Langkah 3: borang transaksi income (semua kategori) -->
+    <!-- Step 3: transaction form (all categories) -->
     <div class="modal-step modal-step--sub" id="stepForm" hidden>
       <div class="modal-head">
-        <button class="modal-back" type="button" data-back-form aria-label="Kembali"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="modal-back" type="button" data-back-form aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
         <div class="grow">
           <h2 id="txFormTitle">Salary</h2>
-          <p id="txFormHint">Isi maklumat gaji.</p>
+          <p id="txFormHint">Enter salary details.</p>
         </div>
-        <button class="modal-close" type="button" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <form class="tx-form" id="txForm">
         <div class="field">
-          <label for="txDate">Tarikh</label>
+          <label for="txDate">Date</label>
           <input type="date" id="txDate" name="date" required>
         </div>
 
@@ -267,16 +267,16 @@
         </div>
 
         <div class="field" id="txAccountField">
-          <label for="txAccount">Akaun / Platform</label>
-          <select id="txAccount" name="account" required><option value="">Pilih akaun</option></select>
+          <label for="txAccount">Account / Platform</label>
+          <select id="txAccount" name="account" required><option value="">Select account</option></select>
         </div>
 
         <div class="field">
-          <label for="txNote">Note <span class="optional">(tidak wajib)</span></label>
-          <textarea id="txNote" name="note" rows="3" maxlength="200" placeholder="Contoh: Gaji bulan Oktober"></textarea>
+          <label for="txNote">Note <span class="optional">(optional)</span></label>
+          <textarea id="txNote" name="note" rows="3" maxlength="200" placeholder="Example: October salary"></textarea>
         </div>
 
-        <button class="btn-submit" type="submit">Simpan</button>
+        <button class="btn-submit" type="submit">Save</button>
       </form>
     </div>
 
@@ -288,17 +288,17 @@
     <div class="modal-head">
       <div class="grow">
         <h2 id="trTitle">Transfer</h2>
-        <p>Alihkan wang antara akaun / platform.</p>
+        <p>Move money between accounts / platforms.</p>
       </div>
-      <button class="modal-close" type="button" data-tr-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="modal-close" type="button" data-tr-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <form class="tx-form" id="trForm">
       <div class="field">
-        <label for="trFrom">Dari</label>
+        <label for="trFrom">From</label>
         <select id="trFrom" name="from" required></select>
       </div>
       <div class="field">
-        <label for="trTo">Ke</label>
+        <label for="trTo">To</label>
         <select id="trTo" name="to" required></select>
       </div>
       <div class="field">
@@ -309,12 +309,12 @@
         </div>
       </div>
       <div class="field">
-        <label for="trDate">Tarikh</label>
+        <label for="trDate">Date</label>
         <input type="date" id="trDate" name="date" required>
       </div>
       <div class="field">
-        <label for="trNote">Note <span class="optional">(tidak wajib)</span></label>
-        <textarea id="trNote" name="note" rows="2" maxlength="200" placeholder="Contoh: Top up Grab"></textarea>
+        <label for="trNote">Note <span class="optional">(optional)</span></label>
+        <textarea id="trNote" name="note" rows="2" maxlength="200" placeholder="Example: Grab top-up"></textarea>
       </div>
       <p class="ap-err" id="trErr" hidden></p>
       <button class="btn-submit" type="submit">Transfer</button>
@@ -326,11 +326,11 @@
   <div class="modal-body acc-hist">
     <div class="modal-head">
       <div class="grow">
-        <h2 id="apHistTitle">Akaun</h2>
+        <h2 id="apHistTitle">Account</h2>
         <p id="apHistSub"></p>
       </div>
-      <button class="modal-close" type="button" id="apHistEdit" aria-label="Edit / Padam" title="Edit / Padam"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
-      <button class="modal-close" type="button" data-ap-hist-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="modal-close" type="button" id="apHistEdit" aria-label="Edit / Delete" title="Edit / Delete"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
+      <button class="modal-close" type="button" data-ap-hist-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <p class="acc-total" id="apHistTotal"></p>
     <div id="apHistList"></div>
@@ -341,26 +341,26 @@
   <div class="modal-body">
     <div class="modal-head">
       <div class="grow">
-        <h2 id="apMenuTitle">Akaun</h2>
+        <h2 id="apMenuTitle">Account</h2>
         <p id="apMenuSub"></p>
       </div>
-      <button class="modal-close" type="button" data-ap-menu-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="modal-close" type="button" data-ap-menu-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="choices choices--list" id="apMenuChoices">
       <button class="choice choice--income choice--row" type="button" data-ap-act="edit">
         <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
-        <span class="choice-text"><span class="choice-title">Edit</span><span class="choice-desc">Tukar nama atau logo</span></span>
+        <span class="choice-text"><span class="choice-title">Edit</span><span class="choice-desc">Change name or logo</span></span>
       </button>
       <button class="choice choice--expense choice--row" type="button" data-ap-act="delete">
         <span class="choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg></span>
-        <span class="choice-text"><span class="choice-title">Padam</span><span class="choice-desc">Buang daripada senarai</span></span>
+        <span class="choice-text"><span class="choice-title">Delete</span><span class="choice-desc">Remove from the list</span></span>
       </button>
     </div>
     <div id="apMenuConfirm" hidden>
       <p class="ap-confirm" id="apMenuText"></p>
       <div class="ap-confirm-btns">
-        <button class="btn-ghost" type="button" data-ap-act="cancel">Batal</button>
-        <button class="btn-submit btn-danger" type="button" data-ap-act="confirm">Ya, padam</button>
+        <button class="btn-ghost" type="button" data-ap-act="cancel">Cancel</button>
+        <button class="btn-submit btn-danger" type="button" data-ap-act="confirm">Yes, delete</button>
       </div>
     </div>
     <p class="ap-err" id="apMenuErr" hidden></p>
@@ -371,38 +371,38 @@
   <div class="modal-body">
     <div class="modal-head">
       <div class="grow">
-        <h2 id="apModalTitle">Tambah</h2>
-        <p id="apModalSub">Akaun baharu.</p>
+        <h2 id="apModalTitle">Add</h2>
+        <p id="apModalSub">New account.</p>
       </div>
-      <button class="modal-close" type="button" data-ap-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="modal-close" type="button" data-ap-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <form class="tx-form" id="apForm">
       <div class="field">
-        <label>Jenis akaun</label>
-        <div class="seg" role="radiogroup" aria-label="Jenis akaun">
-          <label><input type="radio" name="kind" value="akaun" checked><span>Biasa</span></label>
-          <label><input type="radio" name="kind" value="simpanan"><span>Simpanan</span></label>
+        <label>Account type</label>
+        <div class="seg" role="radiogroup" aria-label="Account type">
+          <label><input type="radio" name="kind" value="akaun" checked><span>Regular</span></label>
+          <label><input type="radio" name="kind" value="simpanan"><span>Savings</span></label>
         </div>
       </div>
       <div class="field">
-        <label for="apName">Nama</label>
-        <input type="text" id="apName" name="name" maxlength="40" placeholder="Contoh: Maybank" required>
+        <label for="apName">Name</label>
+        <input type="text" id="apName" name="name" maxlength="40" placeholder="Example: Maybank" required>
       </div>
       <div class="field">
-        <label>Logo <span class="optional">(tidak wajib)</span></label>
+        <label>Logo <span class="optional">(optional)</span></label>
         <div class="logo-pick">
           <span class="logo-prev" id="apPrev" aria-hidden="true">+</span>
-          <label class="logo-btn" for="apLogo">Pilih gambar</label>
+          <label class="logo-btn" for="apLogo">Choose image</label>
           <input class="sr" type="file" id="apLogo" accept="image/*">
-          <button class="logo-clear" type="button" id="apLogoClear" hidden>Buang</button>
+          <button class="logo-clear" type="button" id="apLogoClear" hidden>Remove</button>
         </div>
       </div>
       <p class="ap-err" id="apErr" hidden></p>
-      <button class="btn-submit" type="submit">Simpan</button>
+      <button class="btn-submit" type="submit">Save</button>
     </form>
   </div>
 </dialog>
 
-<script src="script.js?v=56" defer></script>
+<script src="script.js?v=57" defer></script>
 </body>
 </html>
