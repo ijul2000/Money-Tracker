@@ -35,7 +35,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .brand-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transform:rotate(-6deg);transition:transform .35s var(--ease)}
 .brand:hover .brand-logo{transform:rotate(0)}
 .brand-logo svg{width:23px;height:23px}
-.wl-card{fill:var(--amber)} .wl-body{fill:var(--brand)} .wl-flap{fill:var(--brand-2);stroke:#fff;stroke-width:1.6} .wl-dot{fill:#fff}
+.wl-card{fill:var(--brand-2)} .wl-body{fill:var(--brand)} .wl-flap{fill:var(--amber)} .wl-dot{fill:var(--brand)} .wl-trend{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .brand-name{font-family:var(--head);font-weight:800;font-size:clamp(1.15rem,5vw,1.45rem);line-height:1;letter-spacing:-.03em}
 .brand-name em{font-style:normal;color:var(--amber)}
 .btn-add,.btn-transfer{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
