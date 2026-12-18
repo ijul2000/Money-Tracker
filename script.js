@@ -1452,6 +1452,7 @@
 
   if (catHist) {
     catHist.addEventListener("close", function () {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open");
     });
     catHist.addEventListener("click", function (e) {
