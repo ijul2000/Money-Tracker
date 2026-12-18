@@ -347,3 +347,12 @@ h2{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,5vw,2.3rem);le
 .spend .bd-item{font-size:.8rem;line-height:1.2;row-gap:.2rem;column-gap:.5rem}
 .spend .bd-pct{min-width:2.2rem}
 .spend .bd-bar{height:5px}
+
+/* Spending category records modal */
+.bd-item--click{cursor:pointer;border-radius:10px;transition:background .15s}
+.bd-item--click:hover{background:var(--soft)}
+.bd-item--click:focus-visible{outline:2px solid var(--expense);outline-offset:3px}
+.cat-hist .cat-filters{margin:0 0 .9rem;flex-wrap:wrap}
+.cat-hist .select-wrap select{font-size:16px;min-height:0;height:36px;padding:0 1.9rem 0 .8rem}
+.cat-hist .acc-total{margin-top:0}
+.cat-hist .acc-total strong{color:var(--expense)}
