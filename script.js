@@ -1190,7 +1190,10 @@
     list.textContent = "";
     Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; }).forEach(function (cat) {
       var pct = total > 0 ? totals[cat] / total * 100 : 0;
-      var item = el("li", "bd-item");
+      var item = el("li", "bd-item bd-item--click");
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("data-cat", cat);
       item.appendChild(el("span", "bd-name", catLabel("expense", cat)));
       item.appendChild(el("span", "bd-amt", fmtMoney(totals[cat])));
       item.appendChild(el("span", "bd-pct", (pct < 1 ? "<1" : Math.round(pct)) + "%"));
@@ -1373,6 +1376,126 @@
         closeAccHistory();
         if (apOpenMenu) apOpenMenu(acc);
       }
+    });
+  }
+
+  /* ---------- Spending category records (modal with month & year filter) ---------- */
+  var catHist = document.getElementById("catHist");
+  var catHistMonthSel = document.getElementById("catHistMonth");
+  var catHistYearSel = document.getElementById("catHistYear");
+  var catHistCat = null, catHistMonth = "all", catHistYear = "all";
+
+  function buildCatHistYears() {
+    var years = {};
+    apExpense.forEach(function (r) {
+      var y = String(r.date).slice(0, 4);
+      if (/^\d{4}$/.test(y)) years[y] = true;
+    });
+    if (catHistYear !== "all" && !years[catHistYear]) catHistYear = "all";
+    catHistYearSel.textContent = "";
+    catHistYearSel.appendChild(option("all", "All years"));
+    Object.keys(years).sort().reverse().forEach(function (y) { catHistYearSel.appendChild(option(y, y)); });
+    catHistYearSel.value = catHistYear;
+  }
+
+  function renderCatHistory() {
+    if (!catHist || !catHistCat) return;
+    var nameOf = {};
+    apList.forEach(function (x) { nameOf[x.id] = apCleanName(x.name); });
+
+    var rows = apExpense.filter(function (r) {
+      if (r.category !== catHistCat) return false;
+      var d = String(r.date);
+      if (catHistYear !== "all" && d.slice(0, 4) !== catHistYear) return false;
+      if (catHistMonth !== "all" && d.slice(5, 7) !== catHistMonth) return false;
+      return true;
+    });
+    rows.sort(function (a, b) {
+      var da = String(a.date), db = String(b.date);
+      if (da !== db) return da < db ? 1 : -1;
+      var ta = String(a.timestamp), tb = String(b.timestamp);
+      return ta === tb ? 0 : (ta < tb ? 1 : -1);
+    });
+
+    var total = rows.reduce(function (s, r) { return s + Number(r.amount || 0); }, 0);
+    var m = catHistMonth !== "all" ? MONTH_NAMES[Number(catHistMonth) - 1] : "";
+    var y = catHistYear !== "all" ? catHistYear : "";
+    var period = (m + " " + y).trim() || "All records";
+    document.getElementById("catHistTitle").textContent = catLabel("expense", catHistCat);
+    document.getElementById("catHistSub").textContent =
+      period + " \u00b7 " + rows.length + (rows.length === 1 ? " record" : " records");
+
+    var totalEl = document.getElementById("catHistTotal");
+    totalEl.textContent = "";
+    totalEl.appendChild(el("span", null, "Total spending"));
+    totalEl.appendChild(el("strong", null, fmtMoney(total)));
+
+    var box = document.getElementById("catHistList");
+    box.textContent = "";
+    if (!rows.length) {
+      var p = el("div", "panel");
+      p.appendChild(el("p", null, "No transactions for this category" + (period !== "All records" ? " in " + period : "") + "."));
+      box.appendChild(p);
+      return;
+    }
+    var list = el("div", "records");
+    rows.forEach(function (r, i) {
+      var item = el("article", "record record--expense");
+      item.style.setProperty("--i", Math.min(i, 12));
+      item.appendChild(el("span", "record-cat", (r.account && nameOf[r.account]) || catLabel("expense", r.category)));
+      item.appendChild(el("span", "record-date", fmtDate(r.date)));
+      var note = String(r.note == null ? "" : r.note).replace(/^'(?=[=+\-@])/, "");
+      item.appendChild(el("span", note ? "record-note" : "record-note is-empty", note || "\u2014"));
+      item.appendChild(el("span", "record-amount", "\u2212 " + fmtMoney(r.amount)));
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+  }
+
+  function openCatHistory(cat) {
+    if (!catHist) return;
+    catHistCat = cat;
+    // start from the month & year currently selected in the main filter
+    catHistMonth = histMonth;
+    catHistYear = histYear;
+    catHistMonthSel.textContent = "";
+    catHistMonthSel.appendChild(option("all", "All months"));
+    MONTH_NAMES.forEach(function (name, i) {
+      catHistMonthSel.appendChild(option(String(i + 1).padStart(2, "0"), name));
+    });
+    catHistMonthSel.value = catHistMonth;
+    buildCatHistYears();
+    renderCatHistory();
+    catHist.querySelector(".modal-body").scrollTop = 0;
+    apOpenDlg(catHist);
+  }
+
+  function closeCatHistory() {
+    if (!catHist) return;
+    if (typeof catHist.close === "function") catHist.close(); else catHist.removeAttribute("open");
+  }
+
+  if (catHist) {
+    catHistMonthSel.addEventListener("change", function () { catHistMonth = catHistMonthSel.value; renderCatHistory(); });
+    catHistYearSel.addEventListener("change", function () { catHistYear = catHistYearSel.value; renderCatHistory(); });
+    catHist.addEventListener("close", function () {
+      if (!document.querySelector("dialog[open]")) document.documentElement.classList.remove("modal-open");
+    });
+    catHist.addEventListener("click", function (e) {
+      if (e.target === catHist || e.target.closest("[data-cat-hist-close]")) closeCatHistory();
+    });
+  }
+
+  var spendListEl = document.getElementById("spendList");
+  if (spendListEl) {
+    spendListEl.addEventListener("click", function (e) {
+      var it = e.target.closest("[data-cat]");
+      if (it) openCatHistory(it.getAttribute("data-cat"));
+    });
+    spendListEl.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var it = e.target.closest("[data-cat]");
+      if (it) { e.preventDefault(); openCatHistory(it.getAttribute("data-cat")); }
     });
   }
 
